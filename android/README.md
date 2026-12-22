@@ -28,6 +28,7 @@ The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-A
 - Early years, primary and secondary/exam-preparation programme descriptions
 - Learning hub with study guidance, a six-question interactive practice quiz, progress indicator and percentage score
 - Weekly study planner with a seven-day checklist and session-only progress tracking
+- Common questions covering the online tutoring model, programme stages, lesson arrangements and family-service safeguards
 - Sign-in for an existing IGCS family account
 - Signed-in account screen and remote sign-out
 - Privacy preparation notice and launch safeguards
