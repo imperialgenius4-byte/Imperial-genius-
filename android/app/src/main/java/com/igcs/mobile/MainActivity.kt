@@ -533,7 +533,6 @@ private fun LearningHubScreen() {
                         enabled = selectedAnswer == null,
                         modifier = Modifier.fillMaxWidth().semantics {
                             selected = chosen
-                            role = Role.RadioButton
                         },
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = if (chosen) Navy else Ink
