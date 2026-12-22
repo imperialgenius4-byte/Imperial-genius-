@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -531,7 +532,11 @@ private fun LearningHubScreen() {
                     OutlinedButton(
                         onClick = { if (selectedAnswer == null) selectedAnswer = index },
                         enabled = selectedAnswer == null,
-                        modifier = Modifier.fillMaxWidth().semantics {
+                        modifier = Modifier.fillMaxWidth().selectable(
+                            selected = chosen,
+                            onClick = { if (selectedAnswer == null) selectedAnswer = index },
+                            role = Role.RadioButton
+                        ).semantics {
                             selected = chosen
                         },
                         colors = ButtonDefaults.outlinedButtonColors(
