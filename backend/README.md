@@ -1,65 +1,33 @@
-# IGCS secure backend implementation
+# IGCS backend and data protection
 
-## Current state
+## Implemented
 
-The public site is a static GitHub Pages app. GitHub Pages serves files; it does not run a private application server or host a database. A browser-only database or a password written into JavaScript is not safe for parent or child records.
+- Supabase project: `dywutidgzmwgwigeisxp`.
+- Public `parent_enquiries` table with row-level security enabled.
+- Public visitors can submit rows only when status is `new`.
+- Authenticated administrator SELECT and UPDATE policies require the JWT claim `app_metadata.role = admin`.
+- Anonymous database grants are restricted to INSERT. Authenticated grants are limited to INSERT, SELECT and UPDATE.
+- The public website uses a publishable key only; privileged service-role and secret keys are not present in browser code.
+- Website includes parent enquiry submission and a Supabase Auth administrator dashboard with enquiry listing and status updates.
 
-The old browser-local enquiry storage and shared demo admin code have been removed from the public app. The enquiry form is visibly marked as a preview and cannot be submitted. Do not collect real child information until the backend is deployed and verified.
+## Administrator account activation
 
-## Required production architecture
+The dashboard intentionally has no public administrator sign-up. A school-owned administrator account must be created through the Supabase Auth administration interface. Then a trusted project owner must set the account's server-controlled `app_metadata` role to `admin`. Never let a user assign their own role through `user_metadata` or a public form. After the account is provisioned, test sign-in and confirm the database policy allows that admin to read/update while ordinary authenticated users cannot.
 
-Use a managed PostgreSQL database and managed authentication service. Keep all privileged operations server-side. The public browser must never receive database admin credentials, service-role keys, or administrator secrets.
+No administrator email or password has been hard-coded into this repository.
 
-### Accounts and roles
+## Launch verification still required
 
-- Parent/guardian: can create and manage their own household and child profiles, and view their own enquiries.
-- Tutor: no child records by default; access only to explicitly assigned learners and minimum information needed for teaching.
-- School administrator: can review and manage enquiries, programmes, tutor profiles, and account access.
-- Server: validates every request and enforces role and record ownership.
+1. Test a real parent enquiry through the published HTTPS website and verify the row appears in Supabase.
+2. Provision the school administrator account and verify dashboard sign-in.
+3. Verify an ordinary authenticated account cannot read or update enquiry records.
+4. Test status updates and sign-out.
+5. Confirm privacy notice, guardian consent, data retention, deletion process and authorised staff access with IGCS.
+6. Confirm tutor names, qualifications, contact information and programme details supplied by the school.
 
-Require verified email or phone authentication, secure sessions, password reset, rate limiting, and an audit trail for administrator actions. Never use a shared demo PIN.
+## Security notes
 
-### Suggested database tables
-
-- profiles: auth user ID, display name, verified contact, role, created timestamp.
-- children: parent user ID, child display name, date-of-birth or age only if necessary, learning stage, created timestamp.
-- programmes: title, description, age guidance, availability, active flag.
-- tutor_profiles: verified staff profile, qualifications, subjects, approved public biography, active flag.
-- enquiries: parent user ID when authenticated, contact details, programme ID, message, status, created timestamp.
-- audit_events: actor, action, target record, timestamp, safe metadata.
-
-Use foreign keys, constraints, timestamps, and row-level security. Parent access must be limited to their own records. Tutor and admin access must be checked on the server, not by hiding buttons in the browser.
-
-## Parent enquiry flow
-
-1. Validate the form on the server.
-2. Require guardian consent and collect only information necessary to respond.
-3. Store the enquiry in the database with status new.
-4. Notify the school through a configured private notification channel.
-5. Show the parent a receipt/reference number, not other families' information.
-6. Allow authorised staff to update status and record an audit event.
-
-## Administrator dashboard
-
-The dashboard must authenticate the user before loading any records. It should provide:
-- Enquiry list with search and status filters.
-- Enquiry detail and status updates.
-- Programme management.
-- Verified tutor profile management.
-- Role and access management restricted to authorised administrators.
-- CSV export only for authorised users, with audit logging.
-
-## Deployment dependencies
-
-This repository currently uses GitHub Pages, which cannot host the required server endpoints. Production activation requires a managed backend provider, database and authentication provisioning, environment secrets, domain/CORS configuration, and a successful deployment. Those external resources must be provisioned under the school's own account. Never paste secret keys into GitHub source files or chat.
-
-## Launch safety checklist
-
-- [ ] School-owned backend and database provisioned.
-- [ ] Authentication and role-based access configured.
-- [ ] Row-level security tests pass for parent, tutor and admin roles.
-- [ ] Enquiry API validates consent and input server-side.
-- [ ] Privacy notice, retention period, deletion process and guardian consent approved by IGCS.
-- [ ] Admin MFA and audit logging enabled.
-- [ ] Backup and recovery tested.
-- [ ] End-to-end tests pass on the live HTTPS domain.
+- Never place a Supabase service-role or secret key in frontend files, GitHub source, public issue comments or chat.
+- Keep the admin role in server-controlled app metadata.
+- Keep RLS enabled; hiding dashboard elements is not an access-control mechanism.
+- The dashboard is a staff workflow, not a substitute for a complete parent/child account portal, tutor assignment system, or school management platform.
