@@ -74,3 +74,9 @@ print("PASS: protected administrator login and dashboard")
 print("PASS: publishable key is not misused as a bearer token")
 print("PASS: no privileged database key in public code")
 print("PASS: PWA manifest, service worker and app assets")
+
+service_worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+if "self.skipWaiting()" not in service_worker or "self.clients.claim()" not in service_worker:
+    fail("Service worker must activate updated app versions promptly")
+if 'request.mode === "navigate"' not in service_worker or 'caches.match("./index.html")' not in service_worker:
+    fail("Offline page fallback or network-first navigation is missing")
