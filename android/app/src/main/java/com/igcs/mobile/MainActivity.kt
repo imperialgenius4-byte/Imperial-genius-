@@ -3,6 +3,7 @@ package com.igcs.mobile
 import android.os.Bundle
 import android.content.Intent
 import android.net.Uri
+import android.util.Patterns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
@@ -218,6 +219,12 @@ private fun IgcsApp() {
                             value = email,
                             onValueChange = { email = it.trimStart(); message = "" },
                             label = { Text("Email address") },
+                            supportingText = {
+                                if (email.isNotBlank() && !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+                                    Text("Enter a valid email address.")
+                                }
+                            },
+                            isError = email.isNotBlank() && !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                             enabled = !busy,
@@ -240,7 +247,7 @@ private fun IgcsApp() {
                             modifier = Modifier.fillMaxWidth()
                         )
                         Button(
-                            enabled = !busy && email.isNotBlank() && password.isNotEmpty(),
+                            enabled = !busy && Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() && password.isNotEmpty(),
                             onClick = {
                                 busy = true
                                 message = ""
