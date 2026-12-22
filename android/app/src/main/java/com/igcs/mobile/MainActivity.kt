@@ -121,7 +121,7 @@ private fun IgcsApp() {
                     title = {
                         Column {
                             Text("IGCS", color = Navy, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp)
-                            Text("IMPERIAL GENIUS CHILD SCHOOL", color = Navy.copy(alpha = 0.7f), fontSize = 9.sp, letterSpacing = 1.1.sp)
+                            Text("ONLINE TUTORING & STUDY SUPPORT", color = Navy.copy(alpha = 0.7f), fontSize = 9.sp, letterSpacing = 1.1.sp)
                         }
                     },
                     navigationIcon = {
@@ -170,7 +170,7 @@ private fun IgcsApp() {
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("What is IGCSE?", "Understand the qualification, subjects, exams and how to prepare.", Icons.Default.MenuBook) { screen = Screen.IGCSE_GUIDE }
-                        SectionCard("Chat with the owner", "Send a message directly to the IGCS owner.", Icons.Default.Person) { openOwnerEmail(context) }
+                        SectionCard("Contact IGCS", "Send a question or tutoring enquiry to the IGCS owner by email.", Icons.Default.Person) { openOwnerEmail(context) }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
                         SectionCard("Study planner", "Create a simple weekly routine and track your study sessions.", Icons.Default.MenuBook) { screen = Screen.STUDY_PLANNER }
                         SectionCard("Common questions", "Find answers about online tutoring, programmes and family access.", Icons.Default.MenuBook) { screen = Screen.FAQ }
