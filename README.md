@@ -4,7 +4,7 @@
 
 A responsive, installable online tutoring website/app for IGCS with:
 - Online tutoring overview, learning programmes and tutor information.
-- Parent/guardian enquiry form connected to the Supabase `parent_enquiries` table.
+- Parent/guardian enquiry form integration (held disabled until the IGCS owner approves the privacy and contact details).
 - Supabase Auth sign-in interface for IGCS administrators.
 - Administrator enquiry list, status counts, refresh and status updates.
 - Draft privacy information page linked from the website (school review required before launch).
@@ -25,7 +25,7 @@ Until an administrator account is provisioned and the live website is tested, th
 
 ## Deployment
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml` to publish the static site to GitHub Pages. The workflow requires GitHub Pages to be enabled for the repository and the workflow run to succeed. The published URL is shown in the repository's **Settings → Pages** and deployment environment.
+The repository includes a manually triggered GitHub Actions workflow at `.github/workflows/deploy.yml` to publish the static site to GitHub Pages. The parent enquiry form is intentionally disabled until privacy approval. The workflow requires GitHub Pages to be enabled for the repository and the workflow run to succeed. The published URL is shown in the repository's **Settings → Pages** and deployment environment.
 
 ## Quality checks
 
