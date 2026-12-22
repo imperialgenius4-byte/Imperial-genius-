@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, ABOUT, PROGRAMMES, IGCSE_GUIDE, LEARNING_HUB, STUDY_PLANNER, FAQ, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, PARENTS, IGCSE_GUIDE, LEARNING_HUB, STUDY_PLANNER, FAQ, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -185,6 +185,7 @@ private fun IgcsApp() {
                         }
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
+                        SectionCard("Information for parents", "Understand how IGCS tutoring works and how families can support learning.", Icons.Default.Person) { screen = Screen.PARENTS }
                         SectionCard("What is IGCSE?", "Understand the qualification, subjects, exams and how to prepare.", Icons.Default.MenuBook) { screen = Screen.IGCSE_GUIDE }
                         SectionCard("Contact IGCS", "Send a question or tutoring enquiry to the IGCS owner by email.", Icons.Default.Person) { openIgcsOwnerEmail(context) }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
@@ -236,6 +237,10 @@ private fun IgcsApp() {
                         OutlinedButton(onClick = { screen = Screen.SIGN_IN }, modifier = Modifier.fillMaxWidth()) {
                             Text("Existing family account sign in")
                         }
+                    }
+
+                    Screen.PARENTS -> {
+                        ParentInformationScreen(onContactOwner = { openIgcsOwnerEmail(context) })
                     }
 
                     Screen.IGCSE_GUIDE -> {
@@ -850,3 +855,55 @@ private fun IgcsIGCSEGuideScreen(onContactOwner: () -> Unit) {
     }
     Text("For official syllabus details, check the website of the exam board named by your school or examination centre.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
+ 
+@Composable
+private fun ParentInformationScreen(onContactOwner: () -> Unit) {
+    Text("Information for parents", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+    Text(
+        "A clear introduction to how Imperial Genius Child School supports learners online and how parents or guardians can stay involved.",
+        color = Ink, fontSize = 15.sp, lineHeight = 23.sp
+    )
+    InfoCard(
+        "1. Learning begins with the child",
+        "IGCS offers online tutoring support for early learners, primary learners and secondary students preparing for examinations. The right learning pathway, subject focus and suitability are discussed with the parent or legal guardian before lessons are arranged.",
+        "OUR APPROACH"
+    )
+    InfoCard(
+        "2. Understand the learning goals",
+        "Learning support can focus on strengthening foundations, explaining difficult topics, practising questions, improving study habits and preparing for assessments. A learner's needs and goals should guide the topics selected.",
+        "LEARNING GOALS"
+    )
+    InfoCard(
+        "3. Lessons take place online",
+        "IGCS is an online tutoring service, not a physical school campus. Families should confirm the lesson platform, timetable, tutor availability, lesson length and any fees directly with IGCS before making arrangements.",
+        "HOW TUTORING WORKS"
+    )
+    InfoCard(
+        "4. Parents remain involved",
+        "Parents and legal guardians are important partners in a child's learning. They can help provide a quiet study space, encourage a regular routine, discuss learning goals and contact IGCS when they have a question or concern.",
+        "FAMILY SUPPORT"
+    )
+    InfoCard(
+        "5. Practice and progress",
+        "The app includes general IGCSE-style practice and a study planner. The planner is saved privately on the device and is not shared with IGCS. Formal tutor feedback, progress reports and parent access to learner records are not yet activated.",
+        "PROGRESS AND FEEDBACK"
+    )
+    InfoCard(
+        "6. Safe family arrangements",
+        "New family registration, learner profiles and parent enquiries remain closed while IGCS completes its privacy and child-safeguarding arrangements. A parent or legal guardian must authorise a child's registration when the service opens.",
+        "CHILD SAFEGUARDING"
+    )
+    InfoCard(
+        "7. Contact the IGCS owner",
+        "For questions about programmes, subjects, tutor availability, lesson arrangements or fees, parents can contact the IGCS owner by email. This opens the email app on your device; the app does not provide live chat.",
+        "CONTACT"
+    )
+    Button(onClick = onContactOwner, modifier = Modifier.fillMaxWidth()) {
+        Text("Email the IGCS owner")
+    }
+    Text(
+        "Please do not email sensitive medical, financial or other private information. Use the official process once family registration and enquiries are approved.",
+        color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp
+    )
+}
+
