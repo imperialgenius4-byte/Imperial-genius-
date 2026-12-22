@@ -39,9 +39,16 @@ missing = sorted(set(parser.targets) - set(parser.ids))
 if missing:
     fail("Internal links point to missing sections: " + ", ".join(missing))
 
-for field in ("parent", "phone", "child", "age", "programme", "consent"):
+for field in ("parent", "phone", "stage", "programme", "contactMethod", "consent"):
     if field not in parser.required:
         fail("Required enquiry field missing: " + field)
+
+if 'id="child"' in source or 'id="age"' in source:
+    fail("Enquiry preview should not request learner identifying details")
+if 'type="submit" disabled' not in source:
+    fail("Enquiry form must remain disabled until secure delivery is connected")
+if "does not send or store information" not in source:
+    fail("Enquiry preview must explain that data is not transmitted or stored")
 
 if 'rel="manifest"' not in source:
     fail("Web app manifest is not linked")
