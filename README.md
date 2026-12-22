@@ -4,7 +4,7 @@
 
 A responsive, installable online tutoring website/app for IGCS with:
 - Online tutoring overview, learning programmes and tutor information.
-- Parent/guardian enquiry form integration (held disabled until the IGCS owner approves the privacy and contact details).
+- Parent/guardian enquiry form (disabled at both the website and database layers pending owner privacy and safeguarding approval).
 - Supabase Auth sign-in interface for IGCS administrators.
 - Administrator enquiry list, status counts, refresh and status updates.
 - Draft privacy information page linked from the website (school review required before launch).
@@ -15,7 +15,7 @@ A responsive, installable online tutoring website/app for IGCS with:
 
 The production Supabase project is configured at `dywutidgzmwgwigeisxp`. The browser uses a Supabase publishable key only; no service-role or secret key is included in the public website.
 
-The `parent_enquiries` table has row-level security. Anonymous visitors can insert new enquiries only. Authenticated administrators with `app_metadata.role = admin` can read and update enquiries. Database grants are restricted to the operations required by these policies.
+The `parent_enquiries` table has row-level security. Public and ordinary authenticated users currently cannot insert enquiries. Authenticated administrators with server-controlled `app_metadata.role = admin` can read and update existing enquiries. Public enquiry intake is deliberately disabled at both the website and database layers until the IGCS owner approves the privacy notice, contact channel, retention/deletion process and safeguarding arrangements.
 
 ## Administrator setup still required
 
