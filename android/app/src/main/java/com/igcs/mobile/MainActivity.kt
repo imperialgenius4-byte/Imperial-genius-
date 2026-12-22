@@ -112,7 +112,7 @@ private fun IgcsApp() {
     val plannerTasks = remember {
         mutableStateListOf<String>().apply {
             val saved = plannerPreferences.getString("study_topics", null)
-            addAll(if (saved.isNullOrBlank()) defaultPlannerTasks else saved.split("\\n").filter { it.isNotBlank() })
+            addAll(if (saved.isNullOrBlank()) defaultPlannerTasks else saved.split("\n").filter { it.isNotBlank() })
         }
     }
     val plannerCompleted = remember {
@@ -253,9 +253,21 @@ private fun IgcsApp() {
                                 plannerTasks.add(task)
                                 plannerCompleted.add(false)
                                 plannerPreferences.edit()
-                                    .putString("study_topics", plannerTasks.joinToString("\\n"))
+                                    .putString("study_topics", plannerTasks.joinToString("\n"))
                                     .putBoolean("task_${plannerTasks.lastIndex}", false)
                                     .apply()
+                            },
+                            removeTask = { index ->
+                                if (index in plannerTasks.indices) {
+                                    plannerTasks.removeAt(index)
+                                    plannerCompleted.removeAt(index)
+                                    val editor = plannerPreferences.edit().clear()
+                                    editor.putString("study_topics", plannerTasks.joinToString("\n"))
+                                    plannerCompleted.forEachIndexed { taskIndex, isDone ->
+                                        editor.putBoolean("task_$taskIndex", isDone)
+                                    }
+                                    editor.apply()
+                                }
                             },
                             saveCompletion = { index, checked ->
                                 plannerCompleted[index] = checked
@@ -629,6 +641,7 @@ private fun StudyPlannerScreen(
     tasks: MutableList<String>,
     completed: MutableList<Boolean>,
     addTask: (String) -> Unit,
+    removeTask: (Int) -> Unit,
     saveCompletion: (Int, Boolean) -> Unit,
     resetCompletion: () -> Unit
 ) {
@@ -715,6 +728,10 @@ private fun StudyPlannerScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
+                    TextButton(
+                        onClick = { removeTask(index) },
+                        modifier = Modifier.align(Alignment.End)
+                    ) { Text("Remove topic") }
                 }
             }
             OutlinedButton(
