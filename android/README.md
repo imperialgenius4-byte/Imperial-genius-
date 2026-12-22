@@ -10,7 +10,7 @@ From the `android` directory, run:
 gradle --no-daemon assembleDebug
 ```
 
-The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-Android-APK` workflow artifact. The artifact is a test-installable debug build, not a signed Play Store release. A separate manually triggered workflow, `.github/workflows/android-release.yml`, builds a signed APK and Android App Bundle after the owner configures the four protected signing secrets described below.
+The GitHub Actions workflow builds the debug APK, generates `SHA256SUMS.txt`, and publishes both files as the `IGCS-Android-APK` workflow artifact. Verify a downloaded test APK with `sha256sum -c SHA256SUMS.txt` from the directory containing the APK. The artifact is a test-installable debug build, not a signed Play Store release. A separate manually triggered workflow, `.github/workflows/android-release.yml`, validates the restored private keystore, builds a signed APK and Android App Bundle, verifies both signatures, generates checksums, and publishes the release files after the owner configures the four protected signing secrets described below.
 
 ## Application identity
 
