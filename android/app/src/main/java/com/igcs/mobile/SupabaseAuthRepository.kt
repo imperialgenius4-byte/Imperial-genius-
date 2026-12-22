@@ -70,6 +70,26 @@ internal object SupabaseAuthRepository {
         }
     }
 
+    suspend fun signOut(accessToken: String): Boolean = withContext(Dispatchers.IO) {
+        if (accessToken.isBlank()) return@withContext true
+        try {
+            val request = Request.Builder()
+                .url(BuildConfig.SUPABASE_URL.trimEnd('/') + "/auth/v1/logout")
+                .header("apikey", BuildConfig.SUPABASE_KEY)
+                .header("Authorization", "Bearer " + accessToken)
+                .header("Accept", "application/json")
+                .post("{}".toRequestBody(jsonMediaType))
+                .build()
+            httpClient.newCall(request).execute().use { response ->
+                response.isSuccessful || response.code == 401
+            }
+        } catch (_: IOException) {
+            false
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     private fun String.toJsonObject(): JSONObject {
         return try {
             if (isBlank()) JSONObject() else JSONObject(this)
