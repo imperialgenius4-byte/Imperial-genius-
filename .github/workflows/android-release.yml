@@ -37,6 +37,14 @@ jobs:
           set -eu
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/igcs-release.jks"
           chmod 600 "$RUNNER_TEMP/igcs-release.jks"
+      - name: Validate restored signing keystore
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -eu
+          test -s "$RUNNER_TEMP/igcs-release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/igcs-release.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
       - name: Build signed APK and Android App Bundle
         working-directory: android
         env:
@@ -45,12 +53,29 @@ jobs:
           IGCS_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           IGCS_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: gradle --no-daemon assembleRelease bundleRelease
-      - name: Publish signed release files
+      - name: Verify release signatures and generate checksums
+        env:
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -eu
+          APK=$(find android/app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)
+          AAB=$(find android/app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -print -quit)
+          test -n "$APK" && test -s "$APK"
+          test -n "$AAB" && test -s "$AAB"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          jarsigner -verify "$AAB" >/dev/null
+          (cd android/app/build/outputs/apk/release && sha256sum *.apk > SHA256SUMS.txt)
+          (cd android/app/build/outputs/bundle/release && sha256sum *.aab > SHA256SUMS.txt)
+      - name: Publish signed release files and checksums
         uses: actions/upload-artifact@v4
         with:
           name: IGCS-Android-Signed-Release
           path: |
             android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/release/SHA256SUMS.txt
             android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/bundle/release/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
