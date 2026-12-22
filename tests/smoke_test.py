@@ -175,7 +175,7 @@ readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
 for name, document in (("README", readme_text), ("activation guide", activation_text), ("operations runbook", runbook_text)):
     if "cannot insert enquiries" not in document.lower() and "cannot insert" not in document.lower() and "no insert permission" not in document.lower():
         fail(name + " must accurately document that public enquiry intake is currently locked")
-if "restore INSERT permission" not in activation_text or "database and" not in activation_text.lower():
+if "restore INSERT permission" not in activation_text or "database layer" not in activation_text.lower():
     fail("Activation guide must require a deliberate reviewed database change before reopening intake")
 if "intake is closed" not in runbook_text.lower():
     fail("Operations runbook must clearly state that current enquiry intake is closed")
