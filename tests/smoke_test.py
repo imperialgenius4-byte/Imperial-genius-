@@ -172,8 +172,8 @@ print("PASS: Android navigation exposes a labelled back button and system-back h
 if "clickable(role = Role.Button, onClick = action)" not in android_main:
     fail("Android home navigation cards must expose button semantics to accessibility services")
 print("PASS: Android home navigation cards expose button semantics")
-if "Modifier.fillMaxWidth().semantics { selected = chosen }" not in android_main:
-    fail("Android quiz answers must expose their selected state to accessibility services")
+if "selected = chosen" not in android_main or "role = Role.RadioButton" not in android_main:
+    fail("Android quiz answers must expose radio-button roles and selected state to accessibility services")
 if "Modifier.fillMaxWidth().toggleable(" not in android_main or "role = Role.Checkbox" not in android_main or "onCheckedChange = null" not in android_main:
     fail("Android study planner checklist must expose each full row as one accessible checkbox")
 print("PASS: Android quiz selection and study checklist expose accessible state and controls")
