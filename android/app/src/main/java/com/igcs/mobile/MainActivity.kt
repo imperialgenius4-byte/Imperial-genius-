@@ -34,6 +34,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -113,15 +114,18 @@ private fun IgcsApp() {
                     },
                     navigationIcon = {
                         if (screen != Screen.HOME) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowBack,
-                                contentDescription = "Back to home",
-                                tint = Navy,
-                                modifier = Modifier.clickable {
+                            IconButton(
+                                onClick = {
                                     screen = Screen.HOME
                                     message = ""
-                                }.padding(horizontal = 12.dp)
-                            )
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.ArrowBack,
+                                    contentDescription = "Back to home",
+                                    tint = Navy
+                                )
+                            }
                         }
                     }
                 )
