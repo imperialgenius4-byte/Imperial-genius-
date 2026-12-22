@@ -10,7 +10,7 @@ From the `android` directory, run:
 gradle --no-daemon assembleDebug
 ```
 
-The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-Android-APK` workflow artifact. The artifact is a test-installable debug build, not a signed Play Store release.
+The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-Android-APK` workflow artifact. The artifact is a test-installable debug build, not a signed Play Store release. A separate manually triggered workflow, `.github/workflows/android-release.yml`, builds a signed APK and Android App Bundle after the owner configures the four protected signing secrets described below.
 
 ## Application identity
 
@@ -35,3 +35,14 @@ Authentication is isolated in `SupabaseAuthRepository.kt`, uses bounded network 
 The IGCS website privacy information is still a draft requiring owner review. Therefore the Android app does not open new family registration, learner-profile creation, enrolment, parent enquiries, tutor operations or administrator operations. It does not write child or family data. These features must remain disabled until IGCS approves its privacy notice, contact channel, retention/deletion process, safeguarding and consent requirements, and provisions trusted staff roles.
 
 This is an operational safety gate, not a simulated feature. No administrator privilege is inferred from a client-side account field.
+
+## Signed production release
+
+The release workflow deliberately does not generate, invent or commit a signing key. The IGCS owner must create and securely back up the Android upload/release keystore, then add these **repository Actions secrets** in GitHub → Settings → Secrets and variables → Actions:
+
+- `ANDROID_KEYSTORE_BASE64`: the keystore file encoded as one base64 string.
+- `ANDROID_KEYSTORE_PASSWORD`: the keystore password.
+- `ANDROID_KEY_ALIAS`: the key alias.
+- `ANDROID_KEY_PASSWORD`: the key password.
+
+Never commit the keystore, passwords, or decoded key to GitHub. Keep a secure offline backup: losing the signing key can prevent updates to an app distributed outside Google Play. After adding the secrets, run **Build signed IGCS Android release** from GitHub Actions. The workflow publishes both a signed APK and an Android App Bundle. This workflow has not been run because no signing credentials are configured in this project context.
