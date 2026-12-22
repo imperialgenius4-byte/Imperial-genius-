@@ -60,3 +60,7 @@ Once the administrator exists and the privacy notice is approved:
 - Supabase project checks: security checks complete with no security findings; two informational unused-index notices only.
 - The admin dashboard is implemented but cannot be fully sign-in tested until the first real IGCS administrator is created.
 - No real live enquiry test has been performed because the enquiry form remains deliberately disabled pending privacy approval.
+
+## Future website updates
+
+Changes pushed to the `main` branch automatically trigger the deployment workflow. To manually republish, open the repository's Actions tab, choose **Deploy IGCS app to GitHub Pages**, select **Run workflow** on `main`, and confirm the run succeeds.
