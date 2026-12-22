@@ -6,7 +6,7 @@ The IGCS website is published on GitHub Pages:
 
 https://imperialgenius4-byte.github.io/Imperial-genius-/
 
-The deployment workflow completed successfully on 22 December 2026 (run #30, attempt 2). Both the build/upload and deployment jobs succeeded. The repository's automated quality checks also passed (run #73).
+Latest verified GitHub Actions on 22 December 2026: website deployment run #81, Android APK build run #27, and quality checks run #124. All three completed successfully.
 
 ## Remaining owner-controlled activation
 
@@ -50,15 +50,16 @@ Once the administrator exists, the privacy notice is approved, and safeguarding/
 ## Verified technical position (22 December 2026)
 
 - Public website deployment: successful; live URL above.
-- Latest deployment workflow: run #30, attempt 2 — success.
-- Latest automated quality checks: run #73 — success.
+- Latest deployment workflow: run #81 — success.
+- Latest Android build: run #27 — success; debug APK artifact `IGCS-Android-APK` is available from [the Android build run](https://github.com/imperialgenius4-byte/Imperial-genius-/actions/runs/51102433437). This is a debug install build, not a signed production release.
+- Latest automated quality checks: run #124 — success.
 - Supabase project `dywutidgzmwgwigeisxp`: ACTIVE_HEALTHY.
 - Parent enquiry table: row-level security enabled.
 - Public role: no INSERT permission; public enquiry intake is closed.
 - Ordinary authenticated role: no INSERT permission.
 - Admin read/update: restricted by row-level security to authenticated users with server-controlled `app_metadata.role = admin`.
 - Current database counts: zero enquiries and zero Auth users.
-- Supabase project checks: security checks complete with no security findings; two informational unused-index notices only.
+- Latest Supabase project audit: project healthy; security/performance/health checks completed with no warning findings.
 - The admin dashboard is implemented but cannot be fully sign-in tested until the first real IGCS administrator is created.
 - No real live enquiry test has been performed because the enquiry form remains deliberately disabled pending privacy approval.
 
