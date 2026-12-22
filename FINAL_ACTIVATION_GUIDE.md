@@ -14,14 +14,14 @@ https://github.com/imperialgenius4-byte/Imperial-genius-/settings/pages
 
 The repository already contains a GitHub Actions deployment workflow. Once Pages is enabled, the next push to `main` will trigger deployment. The live URL will appear in this settings page and in the deployment workflow.
 
-## 2. Create the first school administrator account
+## 2. Create the first IGCS administrator account
 
 Open the IGCS Supabase project:
 
 https://supabase.com/dashboard/project/dywutidgzmwgwigeisxp/auth/users
 
 1. Open **Authentication → Users**.
-2. Create the school-owned administrator account using an email address controlled by the school.
+2. Create the IGCS-controlled administrator account using an email address controlled by IGCS.
 3. Use a strong unique password and complete any email verification required by the project.
 4. Open the newly created user and edit the **App Metadata** (not User Metadata) to include this JSON property: `{"role":"admin"}`.
 5. Save the change and sign in from the IGCS website's **Admin** section.
@@ -39,7 +39,7 @@ The repository now includes `privacy.html`, linked from the website footer. It i
 - Change the status and confirm it persists.
 - Confirm an ordinary signed-in user cannot read or update enquiries.
 - Sign out and confirm the dashboard returns to its sign-in screen.
-- Replace generic tutor descriptions with school-approved staff information.
+- Replace generic tutor descriptions with IGCS-approved staff information.
 - Add school-approved contact information, privacy notice, retention and deletion policy, and guardian consent wording before accepting real learner information.
 
 ## Current verified position
