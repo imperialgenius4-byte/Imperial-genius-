@@ -50,7 +50,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardActions
 import androidx.compose.ui.text.input.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -86,6 +89,7 @@ private fun IgcsApp() {
     var session by remember { mutableStateOf<AuthSession?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     BackHandler(enabled = screen != Screen.HOME) {
         screen = Screen.HOME
@@ -176,7 +180,7 @@ private fun IgcsApp() {
                             onValueChange = { email = it.trimStart(); message = "" },
                             label = { Text("Email address") },
                             singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
                             enabled = !busy,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -185,7 +189,8 @@ private fun IgcsApp() {
                             onValueChange = { password = it; message = "" },
                             label = { Text("Password") },
                             singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
                             enabled = !busy,
                             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                             trailingIcon = {
@@ -205,6 +210,8 @@ private fun IgcsApp() {
                                         is AuthOutcome.SignedIn -> {
                                             session = result.session
                                             password = ""
+                                            passwordVisible = false
+                                            keyboardController?.hide()
                                             screen = Screen.ACCOUNT
                                             message = ""
                                         }
@@ -274,6 +281,8 @@ private fun IgcsApp() {
                                     session = null
                                     email = ""
                                     password = ""
+                                    passwordVisible = false
+                                    keyboardController?.hide()
                                     screen = Screen.HOME
                                     message = if (revoked) {
                                         "You have signed out securely."
