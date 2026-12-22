@@ -29,3 +29,6 @@ GitHub Pages hosting for a public repository is available at no charge under Git
 ## Local preview
 
 Open index.html in a browser, or serve the repository with any static web server. Service-worker offline support requires HTTPS or localhost.
+
+
+Deployment workflow configuration was updated to enable GitHub Pages automatically when the repository permissions allow it.
