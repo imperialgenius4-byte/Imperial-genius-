@@ -188,10 +188,10 @@ print("PASS: Android Learning Hub includes clear IGCSE-style Maths, English, Bio
 if "IGCSE exam technique" not in android_main or "command words" not in android_main:
     fail("Android Learning Hub must include simple IGCSE exam technique guidance")
 print("PASS: Android Learning Hub includes IGCSE exam technique guidance")
-if "getSharedPreferences(\"igcs_study_planner\", Context.MODE_PRIVATE)" not in android_main or "plannerPreferences.getBoolean(\"day_$index\", false)" not in android_main:
-    fail("Android weekly planner must restore its checklist from private on-device storage")
-if "plannerPreferences.edit().putBoolean(\"day_$index\", checked).apply()" not in android_main or "saveCompletion(index, false)" not in android_main:
-    fail("Android weekly planner must save checked items and clear them when reset")
+if "getSharedPreferences(\"igcs_study_planner\", Context.MODE_PRIVATE)" not in android_main or "plannerPreferences.getBoolean(\"task_$index\", false)" not in android_main or "study_topics" not in android_main:
+    fail("Android weekly planner must restore saved study topics and progress from private on-device storage")
+if "plannerPreferences.edit().putBoolean(\"task_$index\", checked).apply()" not in android_main or "plannerPreferences.edit().putBoolean(\"task_$index\", false).apply()" not in android_main:
+    fail("Android weekly planner must save topic completion and clear it when reset")
 if "not linked to an account or sent to IGCS" not in android_main:
     fail("Android planner must explain that checklist data stays on the device")
 print("PASS: Android weekly study planner saves locally, restores after restart and supports reset")
