@@ -29,6 +29,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -44,6 +45,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -75,7 +77,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, STUDY_PLANNER, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,6 +153,7 @@ private fun IgcsApp() {
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
+                        SectionCard("Study planner", "Create a simple weekly routine and track your study sessions.", Icons.Default.MenuBook) { screen = Screen.STUDY_PLANNER }
                         SectionCard("Existing family account", "Sign in to an account already registered with IGCS.", Icons.Default.Person) { screen = Screen.SIGN_IN }
                         SectionCard("Privacy information", "Read the current privacy preparation notice and its approval status.", Icons.Default.MenuBook) { screen = Screen.PRIVACY }
                         NoticeCard(
@@ -197,6 +200,10 @@ private fun IgcsApp() {
 
                     Screen.LEARNING_HUB -> {
                         LearningHubScreen()
+                    }
+
+                    Screen.STUDY_PLANNER -> {
+                        StudyPlannerScreen()
                     }
 
                     Screen.SIGN_IN -> {
@@ -533,4 +540,63 @@ private fun LearningHubScreen() {
         }
     }
     Text("Practice questions are for learning support and are not formal assessments or official exam questions.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+}
+
+@Composable
+private fun StudyPlannerScreen() {
+    val tasks = listOf(
+        "Monday — Review one topic and write five key points",
+        "Tuesday — Complete a short Mathematics practice session",
+        "Wednesday — Read a passage and summarise it in your own words",
+        "Thursday — Review Science notes and explain one concept",
+        "Friday — Practise questions from a topic you find difficult",
+        "Saturday — Correct mistakes and revisit challenging work",
+        "Sunday — Rest, read for enjoyment or prepare for the week"
+    )
+    val completed = remember { mutableStateListOf<Boolean>().apply { repeat(tasks.size) { add(false) } } }
+    val doneCount = completed.count { it }
+    val progress = doneCount.toFloat() / tasks.size.toFloat()
+
+    Text("Study planner", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+    Text("A gentle weekly routine. Tick each activity when you complete it, and adjust the tasks to suit your lessons and energy.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("YOUR WEEK", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("$doneCount of ${tasks.size} activities completed", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier.fillMaxWidth(),
+                color = Gold,
+                trackColor = Paper
+            )
+            tasks.forEachIndexed { index, task ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = completed[index],
+                        onCheckedChange = { completed[index] = it }
+                    )
+                    Text(
+                        task,
+                        color = if (completed[index]) Color.Gray else Ink,
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+            OutlinedButton(
+                onClick = { for (index in completed.indices) completed[index] = false },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Reset weekly checklist") }
+        }
+    }
+    InfoCard("Keep it realistic", "Short, focused sessions are often more useful than trying to study everything at once. Take breaks, ask questions and celebrate steady effort.", "A HEALTHY ROUTINE")
+    Text("This checklist stays on this screen during the current app session. It does not save or send learner information.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
