@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, ABOUT, PROGRAMMES, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -149,6 +149,7 @@ private fun IgcsApp() {
                         }
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
+                        SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
                         SectionCard("Existing family account", "Sign in to an account already registered with IGCS.", Icons.Default.Person) { screen = Screen.SIGN_IN }
                         SectionCard("Privacy information", "Read the current privacy preparation notice and its approval status.", Icons.Default.MenuBook) { screen = Screen.PRIVACY }
                         NoticeCard(
@@ -191,6 +192,10 @@ private fun IgcsApp() {
                         OutlinedButton(onClick = { screen = Screen.SIGN_IN }, modifier = Modifier.fillMaxWidth()) {
                             Text("Existing family account sign in")
                         }
+                    }
+
+                    Screen.LEARNING_HUB -> {
+                        LearningHubScreen()
                     }
 
                     Screen.SIGN_IN -> {
@@ -381,4 +386,113 @@ private fun NoticeCard(title: String, body: String) {
             Text(body, color = Color(0xFF594B2C), fontSize = 13.sp, lineHeight = 19.sp)
         }
     }
+}
+
+private data class PracticeQuestion(
+    val subject: String,
+    val prompt: String,
+    val options: List<String>,
+    val correctAnswer: Int,
+    val explanation: String
+)
+
+@Composable
+private fun LearningHubScreen() {
+    val questions = remember {
+        listOf(
+            PracticeQuestion(
+                "MATHEMATICS",
+                "What is 3/4 of 20?",
+                listOf("5", "10", "15", "18"),
+                2,
+                "One quarter of 20 is 5, so three quarters is 5 × 3 = 15."
+            ),
+            PracticeQuestion(
+                "ENGLISH",
+                "Which word is an adjective in this sentence: “The bright star shone”?",
+                listOf("star", "shone", "bright", "the"),
+                2,
+                "“Bright” describes the star, so it is the adjective."
+            ),
+            PracticeQuestion(
+                "SCIENCE",
+                "Which part of a plant mainly absorbs water from the soil?",
+                listOf("Flower", "Roots", "Leaves", "Fruit"),
+                1,
+                "Roots absorb water and minerals from the soil."
+            )
+        )
+    }
+    var questionIndex by remember { mutableStateOf(0) }
+    var selectedAnswer by remember { mutableStateOf<Int?>(null) }
+    var score by remember { mutableStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+    val question = questions[questionIndex]
+
+    Text("Learning hub", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+    Text("A small place to practise, review and build steady learning habits.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    InfoCard("A simple study routine", "1. Choose one topic.  2. Study for 20–25 minutes.  3. Take a short break.  4. Practise questions without looking at notes.  5. Review mistakes and try again.", "STUDY SMART")
+    InfoCard("Make learning stick", "Explain a new idea in your own words, use examples, and revisit difficult topics over several days. Ask a trusted adult or tutor when something is unclear.", "LEARNING TIP")
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("QUICK KNOWLEDGE CHECK", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            if (finished) {
+                Text("Practice complete", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                Text("You scored $score out of ${questions.size}. Review the explanations and have another go.", color = Ink, fontSize = 14.sp)
+                Button(
+                    onClick = {
+                        questionIndex = 0
+                        selectedAnswer = null
+                        score = 0
+                        finished = false
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("Try again") }
+            } else {
+                Text("Question ${questionIndex + 1} of ${questions.size} • ${question.subject}", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text(question.prompt, color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp)
+                question.options.forEachIndexed { index, option ->
+                    val chosen = selectedAnswer == index
+                    OutlinedButton(
+                        onClick = { if (selectedAnswer == null) selectedAnswer = index },
+                        enabled = selectedAnswer == null,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = if (chosen) Navy else Ink
+                        )
+                    ) {
+                        Text(option)
+                    }
+                }
+                if (selectedAnswer != null) {
+                    val correct = selectedAnswer == question.correctAnswer
+                    if (correct) score += 0
+                    Text(
+                        if (correct) "Correct!" else "Not quite. The correct answer is ${question.options[question.correctAnswer]}.",
+                        color = if (correct) Color(0xFF167344) else Color(0xFFB3261E),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                    Text(question.explanation, color = Ink, fontSize = 13.sp, lineHeight = 19.sp)
+                    Button(
+                        onClick = {
+                            if (correct) score += 1
+                            if (questionIndex == questions.lastIndex) {
+                                finished = true
+                            } else {
+                                questionIndex += 1
+                                selectedAnswer = null
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text(if (questionIndex == questions.lastIndex) "See my score" else "Next question") }
+                }
+            }
+        }
+    }
+    Text("Practice questions are for learning support and are not formal assessments or official exam questions.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
