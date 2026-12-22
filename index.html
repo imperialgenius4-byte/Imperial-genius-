@@ -13,7 +13,7 @@
 </head>
 <body>
 <div class="top"><div class="wrap"><span>Learning with purpose. Growing with confidence.</span><span>IGCS • Excellence • Curiosity • Character</span></div></div>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img src="icon.svg" alt="IGCS emblem"><span>IGCS<small>IMPERIAL GENIUS CHILD SCHOOL</small></span></a><nav class="links" id="navlinks"><a href="#about">About</a><a href="#programmes">Programmes</a><a href="#tutors">Tutors</a><a href="#enquire">Enquiries</a><a href="#admin">Admin</a></nav><a class="btn" href="#enquire">Enquire now</a><button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#home"><img src="icon.svg" alt="IGCS emblem"><span>IGCS<small>IMPERIAL GENIUS CHILD SCHOOL</small></span></a><nav class="links" id="navlinks"><a href="#about">About</a><a href="#programmes">Programmes</a><a href="#tutors">Tutors</a><a href="#enquire">Enquiries</a><a href="#admin">Admin</a></nav><a class="btn" href="#enquire">Enquire now</a><button class="menu" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false">☰</button></div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Welcome to IGCS</div><h1>Big dreams begin with great learning.</h1><p>We help every child build knowledge, confidence and the skills to thrive. Discover a learning experience designed around each child's potential.</p><div class="actions"><a class="btn" href="#enquire">Enquire about a place</a><a class="btn ghost" href="#programmes">Explore programmes</a></div></div><div class="hero-art" aria-label="IGCS learning and growth emblem"><div class="art-tag tag1">Curious minds</div><div class="orbit"><strong>✦</strong></div><div class="art-tag tag2">Bright futures</div></div></div></section>
 <section class="section white" id="about"><div class="wrap"><div class="heading"><div class="eyebrow">Our promise</div><h2>Where Every Child Becomes a Genius.</h2><p class="sub">A supportive environment where children are encouraged to ask questions, discover strengths and make meaningful progress.</p></div><div class="grid3"><article class="card"><div class="symbol">✦</div><h3>Personal growth</h3><p>Learning support that respects each child's pace, interests and individual goals.</p></article><article class="card"><div class="symbol">◎</div><h3>Strong foundations</h3><p>Build understanding, good study habits and confidence across key learning areas.</p></article><article class="card"><div class="symbol">↗</div><h3>Future ready</h3><p>Encourage curiosity, problem-solving and the confidence to take on new challenges.</p></article></div></div></section>
@@ -34,14 +34,19 @@
 <section class="section admin" id="admin"><div class="wrap adminbox"><div class="heading"><div class="eyebrow">School workspace</div><h2>IGCS administrator dashboard</h2><p class="sub">Sign in with an authorised school administrator account to manage parent enquiries.</p></div><div class="formbox">
 <div id="adminMessage" class="notice" role="status" style="display:block;background:#eef3fa;color:#173c68">Administrator access is protected by Supabase sign-in and database permissions.</div>
 <form id="adminLogin"><div class="formgrid"><div class="field"><label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><div class="field full"><button class="btn blue" id="adminSignIn" type="submit">Sign in to dashboard</button></div></div></form>
-<div id="adminWorkspace" class="hidden"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><strong id="adminIdentity">Signed in</strong><button class="btn ghost" id="adminSignOut" type="button">Sign out</button></div><div class="stats" style="margin:18px 0"><div class="stat"><span class="tiny">Total enquiries</span><strong id="countAll">0</strong></div><div class="stat"><span class="tiny">New</span><strong id="countNew">0</strong></div><div class="stat"><span class="tiny">In progress</span><strong id="countProgress">0</strong></div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0;color:var(--navy)">Parent enquiries</h3><button class="btn ghost" id="refreshEnquiries" type="button">Refresh</button></div><div id="enquiryList" aria-live="polite"><p class="tiny">Sign in as an authorised administrator to load enquiries.</p></div></div>
+<div id="adminWorkspace" class="hidden"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><strong id="adminIdentity">Signed in</strong><button class="btn ghost" id="adminSignOut" type="button">Sign out</button></div><div class="stats" style="margin:18px 0"><div class="stat"><span class="tiny">Total enquiries</span><strong id="countAll">0</strong></div><div class="stat"><span class="tiny">New</span><strong id="countNew">0</strong></div><div class="stat"><span class="tiny">In progress</span><strong id="countProgress">0</strong></div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0;color:var(--navy)">Parent enquiries</h3><button class="btn ghost" id="refreshEnquiries" type="button">Refresh</button></div><div id="enquiryList" aria-live="polite" aria-busy="false"><p class="tiny">Sign in as an authorised administrator to load enquiries.</p></div></div>
 <p class="tiny" style="margin-top:18px">Only accounts whose Supabase app metadata role is set to admin can access enquiry records. Public visitors cannot use this dashboard.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footerin"><div><strong>IGCS — Imperial Genius Child School</strong><div class="tiny">Where Every Child Becomes a Genius.</div></div><div class="tiny">Learning with purpose. Growing with confidence.</div><div class="tiny"><a href="privacy.html" style="color:#d8e2ee;text-decoration:underline">Privacy information</a> · Contact details can be added once verified by the school.</div></div></footer><div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
-$('menuBtn').addEventListener('click',()=>$('navlinks').classList.toggle('open'));
-document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
+const menuButton=$('menuBtn');
+const navLinks=$('navlinks');
+function setMenuOpen(open){navLinks.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
+menuButton.addEventListener('click',()=>setMenuOpen(menuButton.getAttribute('aria-expanded')!=='true'));
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(false)});
+window.addEventListener('resize',()=>{if(window.innerWidth>760)setMenuOpen(false)});
 document.querySelectorAll('[data-program]').forEach(a=>a.addEventListener('click',()=>{$('programme').value=a.dataset.program}));
 const SUPABASE_URL='https://dywutidgzmwgwigeisxp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_W_YJl7MKcAT3RpxlzvXx9w_eIbxjIW-';
@@ -110,7 +115,9 @@ function renderEnquiries(rows){
  });
 }
 async function refreshEnquiries(){
+ adminEl("enquiryList").setAttribute("aria-busy","true");
  const {data,error}=await adminClient.from('parent_enquiries').select('id,parent_name,parent_email,parent_phone,child_name,child_age,service_interest,message,status,created_at').order('created_at',{ascending:false}).limit(200);
+ adminEl('enquiryList').setAttribute('aria-busy','false');
  if(error){adminMessage('Could not load enquiries. Confirm this account has the admin role.',true);return;}
  renderEnquiries(data||[]);
 }
