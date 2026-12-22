@@ -100,9 +100,24 @@ private fun IgcsApp() {
     var session by remember { mutableStateOf<AuthSession?>(null) }
     val context = LocalContext.current
     val plannerPreferences = remember { context.getSharedPreferences("igcs_study_planner", Context.MODE_PRIVATE) }
+    val defaultPlannerTasks = listOf(
+        "Mathematics — Algebra: practise solving linear equations",
+        "English — Reading: read a passage and write a short summary",
+        "Biology — Cells: revise cell structures and their functions",
+        "Chemistry — Atoms: review atomic structure and elements",
+        "Physics — Motion: practise speed, distance and time questions",
+        "Mathematics — Geometry: revise angles and shape properties",
+        "Weekly review — correct mistakes and prepare next week's topics"
+    )
+    val plannerTasks = remember {
+        mutableStateListOf<String>().apply {
+            val saved = plannerPreferences.getString("study_topics", null)
+            addAll(if (saved.isNullOrBlank()) defaultPlannerTasks else saved.split("\\n").filter { it.isNotBlank() })
+        }
+    }
     val plannerCompleted = remember {
         mutableStateListOf<Boolean>().apply {
-            repeat(7) { index -> add(plannerPreferences.getBoolean("day_$index", false)) }
+            repeat(plannerTasks.size) { index -> add(plannerPreferences.getBoolean("task_$index", false)) }
         }
     }
     val scope = rememberCoroutineScope()
@@ -231,9 +246,27 @@ private fun IgcsApp() {
                     }
 
                     Screen.STUDY_PLANNER -> {
-                        StudyPlannerScreen(plannerCompleted) { index, checked ->
-                            plannerPreferences.edit().putBoolean("day_$index", checked).apply()
-                        }
+                        StudyPlannerScreen(
+                            tasks = plannerTasks,
+                            completed = plannerCompleted,
+                            addTask = { task ->
+                                plannerTasks.add(task)
+                                plannerCompleted.add(false)
+                                plannerPreferences.edit()
+                                    .putString("study_topics", plannerTasks.joinToString("\\n"))
+                                    .putBoolean("task_${plannerTasks.lastIndex}", false)
+                                    .apply()
+                            },
+                            saveCompletion = { index, checked ->
+                                plannerPreferences.edit().putBoolean("task_$index", checked).apply()
+                            },
+                            resetCompletion = {
+                                for (index in plannerCompleted.indices) {
+                                    plannerCompleted[index] = false
+                                    plannerPreferences.edit().putBoolean("task_$index", false).apply()
+                                }
+                            }
+                        )
                     }
 
                     Screen.FAQ -> {
@@ -591,21 +624,56 @@ private fun LearningHubScreen() {
 }
 
 @Composable
-private fun StudyPlannerScreen(completed: MutableList<Boolean>, saveCompletion: (Int, Boolean) -> Unit) {
-    val tasks = listOf(
-        "Monday — Review one topic and write five key points",
-        "Tuesday — Complete a short Mathematics practice session",
-        "Wednesday — Read a passage and summarise it in your own words",
-        "Thursday — Review Science notes and explain one concept",
-        "Friday — Practise questions from a topic you find difficult",
-        "Saturday — Correct mistakes and revisit challenging work",
-        "Sunday — Rest, read for enjoyment or prepare for the week"
-    )
+private fun StudyPlannerScreen(
+    tasks: MutableList<String>,
+    completed: MutableList<Boolean>,
+    addTask: (String) -> Unit,
+    saveCompletion: (Int, Boolean) -> Unit,
+    resetCompletion: () -> Unit
+) {
+    val days = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    var subject by remember { mutableStateOf("") }
+    var topic by remember { mutableStateOf("") }
     val doneCount = completed.count { it }
-    val progress = doneCount.toFloat() / tasks.size.toFloat()
+    val progress = if (tasks.isEmpty()) 0f else doneCount.toFloat() / tasks.size.toFloat()
 
     Text("Study planner", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-    Text("A gentle weekly routine. Tick each activity when you complete it, and adjust the tasks to suit your lessons and energy.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    Text("Plan the IGCSE topics you want to study, follow your weekly routine and tick off each topic as you complete it.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("ADD A STUDY TOPIC", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            OutlinedTextField(
+                value = subject,
+                onValueChange = { subject = it },
+                label = { Text("Subject (e.g. Mathematics)") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = topic,
+                onValueChange = { topic = it },
+                label = { Text("Topic to study (e.g. Algebra)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            Button(
+                onClick = {
+                    val cleanSubject = subject.trim()
+                    val cleanTopic = topic.trim()
+                    if (cleanSubject.isNotEmpty() && cleanTopic.isNotEmpty()) {
+                        addTask("$cleanSubject — $cleanTopic")
+                        subject = ""
+                        topic = ""
+                    }
+                },
+                enabled = subject.isNotBlank() && topic.isNotBlank(),
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Add to my study plan") }
+        }
+    }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -613,53 +681,51 @@ private fun StudyPlannerScreen(completed: MutableList<Boolean>, saveCompletion: 
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("YOUR WEEK", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-            Text("$doneCount of ${tasks.size} activities completed", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+            Text("$doneCount of ${tasks.size} topics completed", color = Navy, fontWeight = FontWeight.Bold, fontSize = 17.sp)
             LinearProgressIndicator(
                 progress = { progress },
                 modifier = Modifier.fillMaxWidth(),
                 color = Gold,
                 trackColor = Paper
             )
+            if (tasks.isEmpty()) {
+                Text("Add your first subject and topic above to begin planning.", color = Ink, fontSize = 13.sp)
+            }
             tasks.forEachIndexed { index, task ->
-                Row(
-                    modifier = Modifier.fillMaxWidth().toggleable(
-                        value = completed[index],
-                        role = Role.Checkbox,
-                        onValueChange = {
-                            completed[index] = it
-                            saveCompletion(index, it)
-                        }
-                    ),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = completed[index],
-                        onCheckedChange = null
-                    )
-                    Text(
-                        task,
-                        color = if (completed[index]) Color.Gray else Ink,
-                        fontSize = 13.sp,
-                        lineHeight = 19.sp,
-                        modifier = Modifier.weight(1f)
-                    )
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(days[index % days.size], color = Color(0xFF1D4F91), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Row(
+                        modifier = Modifier.fillMaxWidth().toggleable(
+                            value = completed.getOrElse(index) { false },
+                            role = Role.Checkbox,
+                            onValueChange = { saveCompletion(index, it) }
+                        ),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            checked = completed.getOrElse(index) { false },
+                            onCheckedChange = null
+                        )
+                        Text(
+                            task,
+                            color = if (completed.getOrElse(index) { false }) Color.Gray else Ink,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
             OutlinedButton(
-                onClick = {
-                    for (index in completed.indices) {
-                        completed[index] = false
-                        saveCompletion(index, false)
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Reset weekly checklist") }
+                onClick = resetCompletion,
+                modifier = Modifier.fillMaxWidth(),
+                enabled = doneCount > 0
+            ) { Text("Reset completed topics") }
         }
     }
-    InfoCard("Keep it realistic", "Short, focused sessions are often more useful than trying to study everything at once. Take breaks, ask questions and celebrate steady effort.", "A HEALTHY ROUTINE")
-    Text("Your checklist is saved only on this device, so it remains after you close the app. It is not linked to an account or sent to IGCS. Use Reset weekly checklist to clear it.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+    InfoCard("A simple study routine", "Choose a manageable topic, study for 20–25 minutes, take a short break, then practise questions. Revisit difficult topics during the week.", "STUDY SMART")
+    Text("Your study plan is saved only on this device. It is not linked to an account or sent to IGCS. Parent progress sharing will be enabled only after IGCS completes its privacy and safeguarding approval.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
-
 @Composable
 private fun FaqScreen() {
     Text("Common questions", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
