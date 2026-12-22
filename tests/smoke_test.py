@@ -157,7 +157,7 @@ if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
     fail("Android account sign-out must revoke the remote Supabase session")
 if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
     fail("Android session revocation endpoint or bearer authorization is missing")
-if "versionCode 6" not in android_build or "versionName '1.0.5'" not in android_build:
+if "versionCode 7" not in android_build or "versionName '1.0.6'" not in android_build:
     fail("Android version metadata was not incremented")
 for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "passwordVisible = false", "Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()", "Enter a valid email address.") :
     if marker not in android_main:
@@ -177,7 +177,7 @@ if "selected = chosen" not in android_main or "role = Role.RadioButton" not in a
 if "Modifier.fillMaxWidth().toggleable(" not in android_main or "role = Role.Checkbox" not in android_main or "onCheckedChange = null" not in android_main:
     fail("Android study planner checklist must expose each full row as one accessible checkbox")
 print("PASS: Android quiz selection and study checklist expose accessible state and controls")
-for marker in ("Screen.LEARNING_HUB", "IGCSE-style practice", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "Solve: 2x + 5 = 17.", "Choose the sentence written in the passive voice.", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
+for marker in ("Screen.LEARNING_HUB", "IGCSE-style practice", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "Solve: 2x + 5 = 17.", "Choose the sentence written in the passive voice.", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "not linked to an account or sent to IGCS", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
 print("PASS: Android learning hub includes interactive practice questions and study guidance")
