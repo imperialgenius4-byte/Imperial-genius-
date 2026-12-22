@@ -616,8 +616,5 @@ private fun FaqScreen() {
     InfoCard("Can a new family register in the app?", "Not yet. New family registration, learner profiles and enquiries are currently closed while IGCS completes its privacy and child-safeguarding review.", "FAMILY ACCESS")
     InfoCard("Can I sign in if I already have an account?", "Yes. The sign-in screen is for an existing IGCS family account. Signing in does not activate learner records, enrolment or tutor and administrator permissions.", "EXISTING ACCOUNTS")
     InfoCard("Does the Learning Hub replace tutoring?", "No. The practice quiz and study planner are general learning-support tools. They do not replace a tutor, formal assessment or official examination materials.", "LEARNING SUPPORT")
-    OutlinedButton(onClick = { /* navigation is handled by the app back control */ }, modifier = Modifier.fillMaxWidth(), enabled = false) {
-        Text("Information only — contact details are pending publication")
-    }
-    Text("IGCS will publish confirmed contact and enrolment information when its family services are ready to open.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+    NoticeCard("Contact information", "IGCS will publish confirmed contact and enrolment information when its family services are ready to open.")
 }
