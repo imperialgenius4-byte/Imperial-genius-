@@ -32,6 +32,10 @@ parser = SiteParser()
 parser.feed(source)
 if len(parser.ids) != len(set(parser.ids)):
     fail("Duplicate HTML IDs found")
+if "main-content" not in parser.ids or "home" not in parser.ids or 'class="skip-link" href="#main-content"' not in source:
+    fail("Keyboard skip link or primary navigation anchors are missing")
+if "prefers-reduced-motion:reduce" not in source or "focus-visible" not in source:
+    fail("Keyboard focus and reduced-motion accessibility styles are missing")
 missing = sorted(set(parser.targets) - set(parser.ids))
 if missing:
     fail("Broken internal links: " + ", ".join(missing))
