@@ -7,6 +7,7 @@ A responsive, installable school website for IGCS with:
 - Parent/guardian enquiry form connected to the Supabase `parent_enquiries` table.
 - Supabase Auth sign-in interface for school administrators.
 - Administrator enquiry list, status counts, refresh and status updates.
+- Draft privacy information page linked from the website (school review required before launch).
 - Progressive Web App manifest, SVG icon and offline shell caching.
 - GitHub Actions quality checks and GitHub Pages deployment workflow.
 
@@ -34,7 +35,7 @@ Run the smoke test with:
 python tests/smoke_test.py
 ```
 
-The automated check verifies internal links, required enquiry fields, the Supabase submission integration, protected admin interface markers, absence of privileged database keys, and PWA assets.
+The automated check verifies internal links, required enquiry fields, the Supabase submission integration, protected admin interface markers, absence of privileged database keys, privacy page presence and PWA assets.
 
 See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for the exact one-time GitHub Pages and administrator account setup steps.\n\n## School content to confirm
 
