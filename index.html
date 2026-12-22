@@ -31,7 +31,11 @@
 <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input type="checkbox" id="consent" required style="width:auto;margin-top:5px"> I agree that IGCS may use these details to respond to my enquiry. *</label></div>
 <div class="field full"><button class="btn blue" id="enquirySubmit" type="submit">Send enquiry securely</button><p class="tiny">Your enquiry will be sent to the IGCS database. We will confirm receipt after a successful submission.</p></div>
 </div></form></div></div></section>
-<section class="section admin" id="admin"><div class="wrap adminbox"><div class="heading"><div class="eyebrow">School workspace</div><h2>Secure school dashboard</h2><p class="sub">The private administrator workspace is being prepared.</p></div><div class="formbox"><p><strong>Administrator access is not open yet.</strong></p><p class="sub">The parent enquiry service will connect to this workspace only after verified administrator accounts and protected server-side records are ready. A real dashboard must use verified administrator accounts, protected server-side records and role-based access before it can display parent or child information.</p><p class="tiny">No demo password is provided. This section will become available after the secure backend is connected.</p></div></div></section>
+<section class="section admin" id="admin"><div class="wrap adminbox"><div class="heading"><div class="eyebrow">School workspace</div><h2>IGCS administrator dashboard</h2><p class="sub">Sign in with an authorised school administrator account to manage parent enquiries.</p></div><div class="formbox">
+<div id="adminMessage" class="notice" role="status" style="display:block;background:#eef3fa;color:#173c68">Administrator access is protected by Supabase sign-in and database permissions.</div>
+<form id="adminLogin"><div class="formgrid"><div class="field"><label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" autocomplete="username" required></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div><div class="field full"><button class="btn blue" id="adminSignIn" type="submit">Sign in to dashboard</button></div></div></form>
+<div id="adminWorkspace" class="hidden"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><strong id="adminIdentity">Signed in</strong><button class="btn ghost" id="adminSignOut" type="button">Sign out</button></div><div class="stats" style="margin:18px 0"><div class="stat"><span class="tiny">Total enquiries</span><strong id="countAll">0</strong></div><div class="stat"><span class="tiny">New</span><strong id="countNew">0</strong></div><div class="stat"><span class="tiny">In progress</span><strong id="countProgress">0</strong></div></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0;color:var(--navy)">Parent enquiries</h3><button class="btn ghost" id="refreshEnquiries" type="button">Refresh</button></div><div id="enquiryList" aria-live="polite"><p class="tiny">Sign in as an authorised administrator to load enquiries.</p></div></div>
+<p class="tiny" style="margin-top:18px">Only accounts whose Supabase app metadata role is set to admin can access enquiry records. Public visitors cannot use this dashboard.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footerin"><div><strong>IGCS — Imperial Genius Child School</strong><div class="tiny">Where Every Child Becomes a Genius.</div></div><div class="tiny">Learning with purpose. Growing with confidence.</div><div class="tiny">Contact details can be added once verified by the school.</div></div></footer><div class="toast" id="toast" role="status"></div>
 <script>
@@ -77,4 +81,48 @@ $('enquiryForm').addEventListener('submit',async e=>{
  }finally{submit.disabled=false;submit.textContent='Send enquiry securely';}
 });
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const adminClient = createClient('https://dywutidgzmwgwigeisxp.supabase.co','sb_publishable_W_YJl7MKcAT3RpxlzvXx9w_eIbxjIW-');
+const adminEl = id => document.getElementById(id);
+const adminMessage = (message, bad=false) => { const el=adminEl('adminMessage'); el.textContent=message; el.style.display='block'; el.style.background=bad?'#fff0ef':'#eef3fa'; el.style.color=bad?'#8b2118':'#173c68'; };
+const safeText = value => value == null || value === '' ? 'Not provided' : String(value);
+function renderEnquiries(rows){
+ const list=adminEl('enquiryList'); list.replaceChildren();
+ adminEl('countAll').textContent=rows.length;
+ adminEl('countNew').textContent=rows.filter(r=>r.status==='new').length;
+ adminEl('countProgress').textContent=rows.filter(r=>r.status==='in_progress').length;
+ if(!rows.length){const p=document.createElement('p');p.className='tiny';p.textContent='No enquiries have been submitted yet.';list.append(p);return;}
+ rows.forEach(r=>{
+  const card=document.createElement('article');card.className='entry';
+  const heading=document.createElement('strong');heading.textContent=safeText(r.parent_name)+' — '+safeText(r.child_name);card.append(heading);
+  const details=document.createElement('p');details.textContent='Age: '+safeText(r.child_age)+' · '+safeText(r.service_interest);card.append(details);
+  const contact=document.createElement('p');contact.textContent='Email: '+safeText(r.parent_email)+' · Phone: '+safeText(r.parent_phone);card.append(contact);
+  if(r.message){const msg=document.createElement('p');msg.textContent='Message: '+r.message;card.append(msg);}
+  const meta=document.createElement('small');meta.textContent='Received: '+new Date(r.created_at).toLocaleString();card.append(meta);
+  const controls=document.createElement('div');controls.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px';
+  const label=document.createElement('label');label.textContent='Status ';label.style.fontWeight='700';
+  const select=document.createElement('select');select.setAttribute('aria-label','Enquiry status');select.style.cssText='padding:9px;border:1px solid #cfd9e6;border-radius:8px';
+  [['new','New'],['contacted','Contacted'],['in_progress','In progress'],['closed','Closed']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o);});
+  select.value=r.status;select.addEventListener('change',async()=>{select.disabled=true;const {error}=await adminClient.from('parent_enquiries').update({status:select.value,updated_at:new Date().toISOString()}).eq('id',r.id);select.disabled=false;if(error){adminMessage('Could not update this enquiry. Your administrator permissions may need checking.',true);select.value=r.status;}else{r.status=select.value;adminMessage('Enquiry status updated.');refreshEnquiries();}});
+  label.append(select);controls.append(label);card.append(controls);list.append(card);
+ });
+}
+async function refreshEnquiries(){
+ const {data,error}=await adminClient.from('parent_enquiries').select('id,parent_name,parent_email,parent_phone,child_name,child_age,service_interest,message,status,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){adminMessage('Could not load enquiries. Confirm this account has the admin role.',true);return;}
+ renderEnquiries(data||[]);
+}
+async function showAdminSession(session){
+ if(!session){adminEl('adminWorkspace').classList.add('hidden');adminEl('adminLogin').classList.remove('hidden');return;}
+ const user=session.user;
+ if(user?.app_metadata?.role!=='admin'){await adminClient.auth.signOut();adminEl('adminWorkspace').classList.add('hidden');adminEl('adminLogin').classList.remove('hidden');adminMessage('This account is not authorised as an IGCS administrator.',true);return;}
+ adminEl('adminLogin').classList.add('hidden');adminEl('adminWorkspace').classList.remove('hidden');adminEl('adminIdentity').textContent='Signed in: '+safeText(user.email);adminMessage('Administrator access verified.');await refreshEnquiries();
+}
+adminEl('adminLogin').addEventListener('submit',async e=>{e.preventDefault();const button=adminEl('adminSignIn');button.disabled=true;button.textContent='Signing in…';const {data,error}=await adminClient.auth.signInWithPassword({email:adminEl('adminEmail').value.trim(),password:adminEl('adminPassword').value});button.disabled=false;button.textContent='Sign in to dashboard';if(error){adminMessage('Sign-in failed. Check your email and password.',true);return;}await showAdminSession(data.session);});
+adminEl('adminSignOut').addEventListener('click',async()=>{await adminClient.auth.signOut();await showAdminSession(null);adminMessage('You have signed out.');});
+adminEl('refreshEnquiries').addEventListener('click',refreshEnquiries);
+const {data:{session}}=await adminClient.auth.getSession();await showAdminSession(session);
+adminClient.auth.onAuthStateChange((_event,session)=>{showAdminSession(session);});
 </script></body></html>
