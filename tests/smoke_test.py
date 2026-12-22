@@ -208,6 +208,13 @@ if "signingConfig signingConfigs.release" not in android_build or "IGCS_KEYSTORE
     fail("Android release signing configuration is missing")
 if "ANDROID_KEYSTORE_BASE64" in (ROOT / "android/app/build.gradle").read_text(encoding="utf-8"):
     fail("Android signing secret values must only be injected from the CI environment")
+android_build_workflow = (ROOT / ".github" / "workflows" / "android-apk.yml").read_text(encoding="utf-8")
+if "sha256sum app-debug.apk > SHA256SUMS.txt" not in android_build_workflow:
+    fail("Android debug APK build must generate a SHA-256 checksum")
+if "android/app/build/outputs/apk/debug/SHA256SUMS.txt" not in android_build_workflow:
+    fail("Android APK artifact must include its SHA-256 checksum")
+print("PASS: Android test APK artifact includes a SHA-256 integrity checksum")
+
 print("PASS: signed Android production release workflow is gated by protected repository secrets")
 
 activation_text = (ROOT / "FINAL_ACTIVATION_GUIDE.md").read_text(encoding="utf-8")
