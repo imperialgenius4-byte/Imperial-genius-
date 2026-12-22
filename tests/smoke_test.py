@@ -67,6 +67,18 @@ if 'id="website" name="website"' not in source or "form.elements.website?.value"
     fail("Basic enquiry honeypot spam check is missing")
 if "Showing the latest 200 records" not in source:
     fail("Admin dashboard must disclose its 200-record display limit")
+if 'min="2" max="19"' not in source or 'maxlength="3000"' not in source:
+    fail("Learner age and free-text length limits must be present")
+if "function renderEnquiries(rows)" not in source or "textContent=safeText(r.parent_name)" not in source:
+    fail("Admin enquiry rendering must use safe text insertion")
+if "order('created_at',{ascending:false}).limit(200)" not in source:
+    fail("Admin enquiry query must be newest-first and bounded")
+if "referral" in source.lower():
+    fail("Referral workflow must remain out of scope unless IGCS requests it")
+privacy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+for phrase in ("Retention and deletion", "Questions or privacy requests", "owner review required"):
+    if phrase.lower() not in privacy.lower():
+        fail("Privacy draft is missing required review section: " + phrase)
 if 'href="privacy.html" target="_blank" rel="noopener"' not in source:
     fail("Inline privacy information link missing beside enquiry form")
 
