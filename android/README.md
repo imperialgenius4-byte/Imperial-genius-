@@ -14,6 +14,8 @@ The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-A
 
 ## Application identity
 
+- Current app version: 1.0.4 (version code 5)
+
 - Application ID: `com.igcs.mobile`
 - Minimum Android version: API 23
 - UI: Jetpack Compose and Material 3
