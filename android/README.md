@@ -26,7 +26,7 @@ The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-A
 - IGCS home and service introduction
 - About IGCS, its online tutoring model and official motto
 - Early years, primary and secondary/exam-preparation programme descriptions
-- Learning hub with study guidance and a three-question interactive practice quiz
+- Learning hub with study guidance, a six-question interactive practice quiz and a progress indicator
 - Sign-in for an existing IGCS family account
 - Signed-in account screen and remote sign-out
 - Privacy preparation notice and launch safeguards
