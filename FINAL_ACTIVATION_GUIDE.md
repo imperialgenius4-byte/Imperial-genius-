@@ -1,55 +1,62 @@
 # IGCS final activation checklist
 
-The website code and Supabase database are prepared. Two account-level steps remain outside the connected tools' permissions.
+## Deployment — complete
 
-## 1. Enable the GitHub Pages website
+The IGCS website is published on GitHub Pages:
 
-Open the repository Pages settings:
+https://imperialgenius4-byte.github.io/Imperial-genius-/
 
-https://github.com/imperialgenius4-byte/Imperial-genius-/settings/pages
+The deployment workflow completed successfully on 22 December 2026 (run #30, attempt 2). Both the build/upload and deployment jobs succeeded. The repository's automated quality checks also passed (run #73).
 
-1. Open **Build and deployment**.
-2. Set **Source** to **GitHub Actions**.
-3. Save if GitHub presents a Save button.
+## Remaining owner-controlled activation
 
-The repository already contains a manually triggered GitHub Actions deployment workflow. After Pages is enabled, open the repository's **Actions** tab, select **Deploy IGCS app to GitHub Pages**, choose **Run workflow** on the `main` branch, and start the run. Confirm the workflow completes successfully. The live URL will appear in this settings page and in the deployment workflow.
+The following items require decisions or credentials controlled by IGCS. They are intentionally not fabricated or bypassed.
 
-**Privacy safeguard:** The parent enquiry form is deliberately disabled in the current website build until IGCS approves the privacy notice, monitored contact channel and retention/deletion process. Only after those items are approved should the owner change `IGCS_ENQUIRIES_ENABLED` to `true` in `index.html`, commit the change and rerun the quality checks.
+### 1. Create the first IGCS administrator account
 
-## 2. Create the first IGCS administrator account
-
-Open the IGCS Supabase project:
+Open the IGCS Supabase Auth users page:
 
 https://supabase.com/dashboard/project/dywutidgzmwgwigeisxp/auth/users
 
-1. Open **Authentication → Users**.
-2. Create the IGCS-controlled administrator account using an email address controlled by IGCS.
-3. Use a strong unique password and complete any email verification required by the project.
-4. Open the newly created user and edit the **App Metadata** (not User Metadata) to include this JSON property: `{"role":"admin"}`.
-5. Save the change and sign in from the IGCS website's **Admin** section.
+1. Open **Authentication → Users** and create an account using an email address controlled by IGCS.
+2. Set a strong, unique password and complete any required email verification.
+3. Open that user and edit **App Metadata** (not User Metadata) to include: `{"role":"admin"}`.
+4. Save, then sign in through the website's **Admin** section.
 
-The dashboard checks the server-controlled app metadata role, and the database independently enforces that same role through row-level security. Do not add the role to User Metadata; users can edit that field themselves. Do not share the password or any secret key in chat or GitHub.
+The dashboard checks the server-controlled app metadata role. Database row-level security independently applies the same admin-role check. Never place the role in User Metadata, and never put a service-role/secret key or administrator password in the public website or repository.
 
-## 3. Review the privacy information page
+### 2. Approve the privacy notice before collecting family information
 
-The repository now includes `privacy.html`, linked from the website footer. It is explicitly a working draft, not a final legal policy. IGCS must confirm its legal operating name, monitored contact channel, lawful basis, retention period, correction/deletion process and final guardian-consent wording before the form is used with real family data.
+The website's `privacy.html` is a working draft, not a final legal policy. IGCS must approve:
+- the official legal/operating name and monitored contact channel;
+- the lawful basis and purpose for processing parent and child enquiry data;
+- the retention period and secure deletion process;
+- how correction/deletion requests are handled;
+- the final guardian-authorisation and consent wording.
 
-## 4. Final real-world checks
+**Safety setting:** Parent enquiry submission remains disabled until these points are approved. This prevents the live site from collecting children's and parents' personal information prematurely. Do not enable the form before approval.
 
-- Submit one test enquiry through the live website using test contact details.
-- Confirm the row appears in Supabase and in the administrator dashboard.
-- Change the status and confirm it persists.
-- Confirm an ordinary signed-in user cannot read or update enquiries.
-- Sign out and confirm the dashboard returns to its sign-in screen.
-- Replace generic tutor descriptions with IGCS-approved staff information.
-- Add school-approved contact information, privacy notice, retention and deletion policy, and guardian consent wording before accepting real learner information.
+### 3. Complete the live operational test after activation
 
-## Current verified position
+Once the administrator exists and the privacy notice is approved:
+- enable the enquiry form and rerun repository quality checks;
+- submit one test enquiry using test contact details;
+- verify the record appears in Supabase and the admin dashboard;
+- change its status and verify the update persists;
+- confirm an ordinary signed-in user cannot read or update enquiries;
+- sign out and verify the dashboard returns to its sign-in screen;
+- replace generic tutor descriptions with verified, IGCS-approved tutor details.
 
-- Supabase project is active and healthy.
-- Anonymous INSERT works with status `new`.
-- Non-admin authenticated SELECT returns no enquiry rows.
-- Simulated administrator claims can read and update an enquiry under RLS.
-- Automated repository smoke tests pass on the last completed run; JavaScript syntax checks are included.
-- The Pages deployment workflow is committed but cannot create the Pages site because GitHub's Actions token is not allowed to create that repository setting. Enable Pages manually using step 1.
-- Supabase currently has no Auth users, so the dashboard cannot be fully sign-in tested until the first school administrator account is created.
+## Verified technical position (22 December 2026)
+
+- Public website deployment: successful; live URL above.
+- Latest deployment workflow: run #30, attempt 2 — success.
+- Latest automated quality checks: run #73 — success.
+- Supabase project `dywutidgzmwgwigeisxp`: ACTIVE_HEALTHY.
+- Parent enquiry table: row-level security enabled.
+- Public role: insert-only, restricted to new enquiries.
+- Admin read/update: restricted to authenticated users with server-controlled `app_metadata.role = admin`.
+- Current database counts: zero enquiries and zero Auth users.
+- Supabase project checks: security checks complete with no security findings; two informational unused-index notices only.
+- The admin dashboard is implemented but cannot be fully sign-in tested until the first real IGCS administrator is created.
+- No real live enquiry test has been performed because the enquiry form remains deliberately disabled pending privacy approval.
