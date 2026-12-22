@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -57,6 +58,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.text.KeyboardActions
@@ -527,7 +530,7 @@ private fun LearningHubScreen() {
                     OutlinedButton(
                         onClick = { if (selectedAnswer == null) selectedAnswer = index },
                         enabled = selectedAnswer == null,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics { selected = chosen },
                         colors = ButtonDefaults.outlinedButtonColors(
                             contentColor = if (chosen) Navy else Ink
                         )
@@ -596,12 +599,16 @@ private fun StudyPlannerScreen() {
             )
             tasks.forEachIndexed { index, task ->
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().toggleable(
+                        value = completed[index],
+                        role = Role.Checkbox,
+                        onValueChange = { completed[index] = it }
+                    ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
                         checked = completed[index],
-                        onCheckedChange = { completed[index] = it }
+                        onCheckedChange = null
                     )
                     Text(
                         task,
