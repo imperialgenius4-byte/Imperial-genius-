@@ -131,7 +131,7 @@ android_main = ANDROID_MAIN.read_text(encoding="utf-8")
 android_auth = ANDROID_AUTH.read_text(encoding="utf-8")
 android_manifest = ANDROID_MANIFEST.read_text(encoding="utf-8")
 android_build = ANDROID_BUILD.read_text(encoding="utf-8")
-for marker in ("Screen.PROGRAMMES", "Screen.SIGN_IN", "Screen.ACCOUNT", "registration is temporarily closed", "sign out"):
+for marker in ("Screen.PROGRAMMES", "Screen.SIGN_IN", "Screen.ACCOUNT", "Screen.PRIVACY", "Privacy information", "registration is temporarily closed", "sign out", "privacy.html"):
     if marker.lower() not in android_main.lower():
         fail("Android application flow is missing: " + marker)
 for marker in ("AuthOutcome.SignedIn", "AuthOutcome.Failed", "withContext(Dispatchers.IO)", "callTimeout", "auth/v1/token?grant_type=password"):
