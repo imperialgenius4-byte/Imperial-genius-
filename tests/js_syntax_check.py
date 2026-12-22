@@ -2,11 +2,10 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 
 source = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
-scripts = re.findall(r"<script(?P<attrs>[^>]*)>(?P<body>[\\s\\S]*?)</script>", source, re.IGNORECASE)
+scripts = re.findall(r"<script(?P<attrs>[^>]*)>(?P<body>[\s\S]*?)</script>", source, re.IGNORECASE)
 if not scripts:
     raise SystemExit("FAIL: no inline JavaScript found")
 node = shutil.which("node")
@@ -18,7 +17,7 @@ with tempfile.TemporaryDirectory() as temp:
         body = script["body"].strip()
         if not body:
             continue
-        is_module = "type=\"module\"" in script["attrs"].lower()
+        is_module = 'type="module"' in script["attrs"].lower()
         path = Path(temp) / ("script_" + str(index) + (".mjs" if is_module else ".js"))
         path.write_text(body, encoding="utf-8")
         result = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
