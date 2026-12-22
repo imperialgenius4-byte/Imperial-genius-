@@ -170,7 +170,7 @@ private fun IgcsApp() {
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("What is IGCSE?", "Understand the qualification, subjects, exams and how to prepare.", Icons.Default.MenuBook) { screen = Screen.IGCSE_GUIDE }
-                        SectionCard("Contact IGCS", "Send a question or tutoring enquiry to the IGCS owner by email.", Icons.Default.Person) { openOwnerEmail(context) }
+                        SectionCard("Contact IGCS", "Send a question or tutoring enquiry to the IGCS owner by email.", Icons.Default.Person) { openIgcsOwnerEmail(context) }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
                         SectionCard("Study planner", "Create a simple weekly routine and track your study sessions.", Icons.Default.MenuBook) { screen = Screen.STUDY_PLANNER }
                         SectionCard("Common questions", "Find answers about online tutoring, programmes and family access.", Icons.Default.MenuBook) { screen = Screen.FAQ }
@@ -223,7 +223,7 @@ private fun IgcsApp() {
                     }
 
                     Screen.IGCSE_GUIDE -> {
-                        IGCSEGuideScreen(onContactOwner = { openOwnerEmail(context) })
+                        IgcsIGCSEGuideScreen(onContactOwner = { openIgcsOwnerEmail(context) })
                     }
 
                     Screen.LEARNING_HUB -> {
@@ -674,7 +674,7 @@ private fun FaqScreen() {
 }
 
 
-private fun openOwnerEmail(context: Context) {
+private fun openIgcsOwnerEmail(context: Context) {
     val intent = Intent(Intent.ACTION_SENDTO).apply {
         data = Uri.parse("mailto:imperialgenius4@gmail.com")
         putExtra(Intent.EXTRA_SUBJECT, "Message to IGCS")
@@ -685,7 +685,7 @@ private fun openOwnerEmail(context: Context) {
 }
 
 @Composable
-private fun IGCSEGuideScreen(onContactOwner: () -> Unit) {
+private fun IgcsIGCSEGuideScreen(onContactOwner: () -> Unit) {
     Text("What is IGCSE?", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
     Text("IGCSE means International General Certificate of Secondary Education. It is an internationally recognised qualification usually studied by secondary-school learners. It helps students build subject knowledge and prepare for further education.", color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
     InfoCard("How does it work?", "Learners study a selection of subjects. Each subject has its own syllabus and assessment structure. Depending on the subject and exam board, assessment may include written examinations, practical work, coursework or other components.", "THE BASICS")
