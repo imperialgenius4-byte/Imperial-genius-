@@ -156,3 +156,15 @@ if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + acces
 if "versionCode 2" not in android_build or "versionName '1.0.1'" not in android_build:
     fail("Android version metadata was not incremented")
 print("PASS: Android sign-out revokes the remote Supabase session")
+
+release_workflow = (ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
+for secret in ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"):
+    if secret not in release_workflow or secret not in (ROOT / "android/README.md").read_text(encoding="utf-8"):
+        fail("Signed Android release must document protected signing secret: " + secret)
+if "assembleRelease bundleRelease" not in release_workflow or "IGCS-Android-Signed-Release" not in release_workflow:
+    fail("Signed Android APK and App Bundle release workflow is incomplete")
+if "signingConfig signingConfigs.release" not in android_build or "IGCS_KEYSTORE_PATH" not in android_build:
+    fail("Android release signing configuration is missing")
+if "ANDROID_KEYSTORE_BASE64" in (ROOT / "android/app/build.gradle").read_text(encoding="utf-8"):
+    fail("Android signing secret values must only be injected from the CI environment")
+print("PASS: signed Android production release workflow is gated by protected repository secrets")
