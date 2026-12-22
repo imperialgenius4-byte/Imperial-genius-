@@ -169,6 +169,9 @@ if "IconButton(" not in android_main or 'contentDescription = "Back to home"' no
 if "BackHandler(enabled = screen != Screen.HOME)" not in android_main:
     fail("Android system back action must be handled outside the home screen")
 print("PASS: Android navigation exposes a labelled back button and system-back handling")
+if "clickable(role = Role.Button, onClick = action)" not in android_main:
+    fail("Android home navigation cards must expose button semantics to accessibility services")
+print("PASS: Android home navigation cards expose button semantics")
 for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
