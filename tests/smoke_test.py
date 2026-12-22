@@ -177,10 +177,14 @@ if "Modifier.fillMaxWidth().semantics { selected = chosen }" not in android_main
 if "Modifier.fillMaxWidth().toggleable(" not in android_main or "role = Role.Checkbox" not in android_main or "onCheckedChange = null" not in android_main:
     fail("Android study planner checklist must expose each full row as one accessible checkbox")
 print("PASS: Android quiz selection and study checklist expose accessible state and controls")
-for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
+for marker in ("Screen.LEARNING_HUB", "IGCSE-style practice", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "Solve: 2x + 5 = 17.", "Choose the sentence written in the passive voice.", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
 print("PASS: Android learning hub includes interactive practice questions and study guidance")
+for marker in ("A triangle has a base of 10 cm", "Although the rain was heavy", "Which word equation represents photosynthesis?", "A cyclist travels 150 metres in 10 seconds", "not official exam papers"):
+    if marker.lower() not in android_main.lower():
+        fail("Android IGCSE-style practice is missing: " + marker)
+print("PASS: Android Learning Hub includes clear IGCSE-style Maths, English, Biology and Physics practice")
 print("PASS: Android study planner tracks weekly checklist progress without collecting learner data")
 print("PASS: Android FAQ explains online-only tutoring and current family-service safeguards")
 
