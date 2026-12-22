@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, PROGRAMMES, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -147,6 +147,7 @@ private fun IgcsApp() {
                                 ) { Text("Explore programmes", fontWeight = FontWeight.Bold) }
                             }
                         }
+                        SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("Existing family account", "Sign in to an account already registered with IGCS.", Icons.Default.Person) { screen = Screen.SIGN_IN }
                         SectionCard("Privacy information", "Read the current privacy preparation notice and its approval status.", Icons.Default.MenuBook) { screen = Screen.PRIVACY }
@@ -155,6 +156,26 @@ private fun IgcsApp() {
                             body = "IGCS is completing its privacy notice, contact-information and child-safeguarding review. New family registration, learner profiles and enquiries remain unavailable until that review is complete."
                         )
                         Text("IGCS is an online tutoring service. Lessons and support are delivered remotely.", color = Color.Gray, fontSize = 12.sp)
+                    }
+
+                    Screen.ABOUT -> {
+                        Text("About IGCS", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+                        Text("Imperial Genius Child School is an online tutoring service focused on helping children build knowledge, confidence and strong learning habits.", color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
+                        Box(
+                            modifier = Modifier.fillMaxWidth().background(Navy, RoundedCornerShape(20.dp)).padding(20.dp)
+                        ) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("OUR MOTTO", color = Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                                Text("Where Every Child Becomes a Genius.", color = Color.White, fontSize = 23.sp, lineHeight = 29.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        InfoCard("Learning with purpose", "Our programme pathways are designed to support children at different stages, from early learning foundations to primary learning support and secondary exam preparation.", "OUR APPROACH")
+                        InfoCard("Confidence and progress", "IGCS aims to make learning clear and encouraging, helping learners strengthen understanding and develop more independent study habits.", "OUR PRIORITY")
+                        InfoCard("Online tutoring", "IGCS operates online. Tutoring is delivered remotely; this app does not represent a physical school campus or walk-in location.", "HOW WE OPERATE")
+                        NoticeCard("Programme arrangements", "Specific subjects, tutor availability, lesson schedules and fees must be confirmed directly by IGCS before a family makes an enrolment decision.")
+                        OutlinedButton(onClick = { screen = Screen.PROGRAMMES }, modifier = Modifier.fillMaxWidth()) {
+                            Text("View learning programmes")
+                        }
                     }
 
                     Screen.PROGRAMMES -> {
