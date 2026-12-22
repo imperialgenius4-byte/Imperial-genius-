@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 source = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
-scripts = re.findall(r"<script(?P<attrs>[^>]*)>(?P<body>[\s\S]*?)</script>", source, re.IGNORECASE)
+scripts = [match.groupdict() for match in re.finditer(r"<script(?P<attrs>[^>]*)>(?P<body>[\s\S]*?)</script>", source, re.IGNORECASE)]
 if not scripts:
     raise SystemExit("FAIL: no inline JavaScript found")
 node = shutil.which("node")
