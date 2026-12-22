@@ -258,6 +258,7 @@ private fun IgcsApp() {
                                     .apply()
                             },
                             saveCompletion = { index, checked ->
+                                plannerCompleted[index] = checked
                                 plannerPreferences.edit().putBoolean("task_$index", checked).apply()
                             },
                             resetCompletion = {
@@ -720,7 +721,7 @@ private fun StudyPlannerScreen(
                 onClick = resetCompletion,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = doneCount > 0
-            ) { Text("Reset completed topics") }
+            ) { Text("Reset weekly checklist") }
         }
     }
     InfoCard("A simple study routine", "Choose a manageable topic, study for 20–25 minutes, take a short break, then practise questions. Revisit difficult topics during the week.", "STUDY SMART")
