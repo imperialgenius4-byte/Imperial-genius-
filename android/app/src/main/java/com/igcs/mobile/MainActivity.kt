@@ -10,6 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -581,11 +582,14 @@ private fun LearningHubScreen() {
             )
         )
     }
+    val subjectOptions = listOf("All subjects") + questions.map { it.subject }.distinct()
+    var selectedSubject by remember { mutableStateOf("All subjects") }
+    val visibleQuestions = questions.filter { selectedSubject == "All subjects" || it.subject == selectedSubject }
     var questionIndex by remember { mutableStateOf(0) }
     var selectedAnswer by remember { mutableStateOf<Int?>(null) }
     var score by remember { mutableStateOf(0) }
     var finished by remember { mutableStateOf(false) }
-    val question = questions[questionIndex]
+    val question = visibleQuestions[questionIndex]
 
     Text("Learning hub", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
     Text("Practise core Mathematics, English and Science skills with short IGCSE-style questions and clear explanations. These are practice questions, not official exam papers.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
@@ -599,10 +603,31 @@ private fun LearningHubScreen() {
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("IGCSE-STYLE PRACTICE", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("Choose a subject", color = Navy, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                subjectOptions.forEach { subjectName ->
+                    OutlinedButton(
+                        onClick = {
+                            selectedSubject = subjectName
+                            questionIndex = 0
+                            selectedAnswer = null
+                            score = 0
+                            finished = false
+                        },
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (selectedSubject == subjectName) Navy else Color.White,
+                            contentColor = if (selectedSubject == subjectName) Color.White else Navy
+                        )
+                    ) { Text(subjectName) }
+                }
+            }
             if (finished) {
                 Text("Practice complete", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                val percentage = (score * 100) / questions.size
-                Text("You scored $score out of ${questions.size} ($percentage%).", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                val percentage = (score * 100) / visibleQuestions.size
+                Text("You scored $score out of ${visibleQuestions.size} ($percentage%).", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
                         percentage == 100 -> "Excellent work! You answered every question correctly."
@@ -623,9 +648,9 @@ private fun LearningHubScreen() {
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Try again") }
             } else {
-                Text("Question ${questionIndex + 1} of ${questions.size} • ${question.subject}", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("Question ${questionIndex + 1} of ${visibleQuestions.size} • ${question.subject}", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 LinearProgressIndicator(
-                    progress = { (questionIndex + 1).toFloat() / questions.size.toFloat() },
+                    progress = { (questionIndex + 1).toFloat() / visibleQuestions.size.toFloat() },
                     modifier = Modifier.fillMaxWidth(),
                     color = Gold,
                     trackColor = Paper
@@ -662,7 +687,7 @@ private fun LearningHubScreen() {
                     Button(
                         onClick = {
                             if (correct) score += 1
-                            if (questionIndex == questions.lastIndex) {
+                            if (questionIndex == visibleQuestions.lastIndex) {
                                 finished = true
                             } else {
                                 questionIndex += 1
@@ -670,7 +695,7 @@ private fun LearningHubScreen() {
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
-                    ) { Text(if (questionIndex == questions.lastIndex) "See my score" else "Next question") }
+                    ) { Text(if (questionIndex == visibleQuestions.lastIndex) "See my score" else "Next question") }
                 }
             }
         }
