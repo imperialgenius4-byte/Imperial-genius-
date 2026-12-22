@@ -1,34 +1,41 @@
-# IGCS App
+# IGCS website
 
 **Imperial Genius Child School — Where Every Child Becomes a Genius.**
 
-A responsive, installable static web-app starter for IGCS. It includes:
+A responsive, installable school website for IGCS with:
+- School overview, programmes and tutor information.
+- Parent/guardian enquiry form connected to the Supabase `parent_enquiries` table.
+- Supabase Auth sign-in interface for school administrators.
+- Administrator enquiry list, status counts, refresh and status updates.
+- Progressive Web App manifest, SVG icon and offline shell caching.
+- GitHub Actions quality checks and GitHub Pages deployment workflow.
 
-- School overview and learning programme sections.
-- Tutor information area (verified staff profiles are intentionally not invented).
-- Parent/guardian enquiry form with consent.
-- A local demonstration dashboard and CSV export.
-- A web app manifest, SVG icon, and basic offline shell cache.
-- GitHub Actions deployment to GitHub Pages.
+## Backend connection
 
-## Important current limitations
+The production Supabase project is configured at `dywutidgzmwgwigeisxp`. The browser uses a Supabase publishable key only; no service-role or secret key is included in the public website.
 
-The enquiry form currently saves data only in the visitor browser. It does **not** send enquiries to the school, synchronize across devices, or provide secure parent/admin accounts. The dashboard demo code in index.html is not authentication and must not be used to protect real student information. Do not collect real children personal information until a secure backend, access control, privacy notice, retention policy, and appropriate consent process have been implemented.
+The `parent_enquiries` table has row-level security. Anonymous visitors can insert new enquiries only. Authenticated administrators with `app_metadata.role = admin` can read and update enquiries. Database grants are restricted to the operations required by these policies.
 
-Tutor cards are generic placeholders until the school supplies verified names, qualifications, subjects, and approved photos. Programme age ranges and availability must also be confirmed by IGCS before publication.
+## Administrator setup still required
 
-## Deploy with GitHub Pages
+The dashboard is implemented, but an authorised school administrator account must be provisioned in Supabase Auth and assigned the server-controlled app metadata role `admin`. Do not use user-editable profile metadata for this role. Do not share passwords or secret keys in this repository.
 
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions** as the source.
-3. The workflow deploys automatically after a push to main (or can be started manually from Actions).
-4. GitHub will show the published URL in the Pages settings and deployment run.
+Until an administrator account is provisioned and the live website is tested, the dashboard and end-to-end enquiry flow are not considered launch-verified.
 
-GitHub Pages hosting for a public repository is available at no charge under GitHub applicable plan limits. A custom domain is optional.
+## Deployment
 
-## Local preview
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml` to publish the static site to GitHub Pages. The workflow requires GitHub Pages to be enabled for the repository and the workflow run to succeed. The published URL is shown in the repository's **Settings → Pages** and deployment environment.
 
-Open index.html in a browser, or serve the repository with any static web server. Service-worker offline support requires HTTPS or localhost.
+## Quality checks
 
+Run the smoke test with:
 
-Deployment workflow configuration was updated to enable GitHub Pages automatically when the repository permissions allow it.
+```bash
+python tests/smoke_test.py
+```
+
+The automated check verifies internal links, required enquiry fields, the Supabase submission integration, protected admin interface markers, absence of privileged database keys, and PWA assets.
+
+## School content to confirm
+
+Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
