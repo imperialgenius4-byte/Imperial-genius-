@@ -168,3 +168,15 @@ if "signingConfig signingConfigs.release" not in android_build or "IGCS_KEYSTORE
 if "ANDROID_KEYSTORE_BASE64" in (ROOT / "android/app/build.gradle").read_text(encoding="utf-8"):
     fail("Android signing secret values must only be injected from the CI environment")
 print("PASS: signed Android production release workflow is gated by protected repository secrets")
+
+activation_text = (ROOT / "FINAL_ACTIVATION_GUIDE.md").read_text(encoding="utf-8")
+runbook_text = (ROOT / "OPERATIONS_RUNBOOK.md").read_text(encoding="utf-8")
+readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+for name, document in (("README", readme_text), ("activation guide", activation_text), ("operations runbook", runbook_text)):
+    if "cannot insert enquiries" not in document.lower() and "cannot insert" not in document.lower() and "no insert permission" not in document.lower():
+        fail(name + " must accurately document that public enquiry intake is currently locked")
+if "restore INSERT permission" not in activation_text or "database and" not in activation_text.lower():
+    fail("Activation guide must require a deliberate reviewed database change before reopening intake")
+if "intake is closed" not in runbook_text.lower():
+    fail("Operations runbook must clearly state that current enquiry intake is closed")
+print("PASS: IGCS operational documents accurately describe database-enforced enquiry lockdown")
