@@ -25,50 +25,41 @@ def fail(message):
     print("FAIL:", message)
     sys.exit(1)
 
-if not HTML.is_file():
-    fail("index.html is missing")
-
 source = HTML.read_text(encoding="utf-8")
 parser = SiteParser()
 parser.feed(source)
-
 if len(parser.ids) != len(set(parser.ids)):
-    fail("Duplicate HTML id attributes found")
-
+    fail("Duplicate HTML IDs found")
 missing = sorted(set(parser.targets) - set(parser.ids))
 if missing:
-    fail("Internal links point to missing sections: " + ", ".join(missing))
+    fail("Broken internal links: " + ", ".join(missing))
 
-for field in ("parent", "phone", "stage", "programme", "contactMethod", "consent"):
+for field in ("parent", "phone", "email", "childName", "childAge", "stage", "programme", "consent"):
     if field not in parser.required:
         fail("Required enquiry field missing: " + field)
 
-if 'id="child"' in source or 'id="age"' in source:
-    fail("Enquiry preview should not request learner identifying details")
-if 'type="submit" disabled' not in source:
-    fail("Enquiry form must remain disabled until secure delivery is connected")
-if "does not send or store information" not in source:
-    fail("Enquiry preview must explain that data is not transmitted or stored")
+for marker in ("parent_enquiries", "SUPABASE_PUBLISHABLE_KEY", "Send enquiry securely"):
+    if marker not in source:
+        fail("Parent enquiry integration missing: " + marker)
+for marker in ("adminLogin", "adminWorkspace", "signInWithPassword", "app_metadata?.role!=='admin'", "refreshEnquiries"):
+    if marker not in source:
+        fail("Protected administrator feature missing: " + marker)
+if "service_interest" not in source or "status:'new'" not in source:
+    fail("Enquiry payload is missing required database fields")
+if "service_role" in source or "SUPABASE_SECRET_KEY" in source:
+    fail("A privileged database key must never be present in public website code")
+if 'rel="manifest"' not in source or "navigator.serviceWorker.register('./sw.js')" not in source:
+    fail("PWA manifest or service worker is not connected")
 
-if 'rel="manifest"' not in source:
-    fail("Web app manifest is not linked")
-if "navigator.serviceWorker.register('./sw.js')" not in source:
-    fail("Service worker registration is missing")
-
-try:
-    manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-except Exception as exc:
-    fail("Manifest is not valid JSON: " + str(exc))
-
+manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
 for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js"):
     if not (ROOT / asset).is_file():
-        fail("Required app asset is missing: " + asset)
-
+        fail("Required asset missing: " + asset)
 if not manifest.get("name") or not manifest.get("start_url"):
-    fail("Manifest name or start_url is missing")
+    fail("PWA manifest name or start_url missing")
 
-print("PASS: HTML IDs are unique")
-print("PASS: all internal section links resolve")
-print("PASS: required enquiry fields are present")
-print("PASS: PWA manifest and service worker are connected")
-print("PASS: all required app assets exist")
+print("PASS: unique HTML IDs and working internal links")
+print("PASS: parent enquiry form fields and database payload")
+print("PASS: protected administrator login and dashboard controls")
+print("PASS: no privileged Supabase key in public code")
+print("PASS: PWA manifest, service worker and app assets")
