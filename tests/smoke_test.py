@@ -177,7 +177,7 @@ if "selected = chosen" not in android_main or "role = Role.RadioButton" not in a
 if "Modifier.fillMaxWidth().toggleable(" not in android_main or "role = Role.Checkbox" not in android_main or "onCheckedChange = null" not in android_main:
     fail("Android study planner checklist must expose each full row as one accessible checkbox")
 print("PASS: Android quiz selection and study checklist expose accessible state and controls")
-for marker in ("Screen.LEARNING_HUB", "IGCSE-style practice", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "Solve: 2x + 5 = 17.", "Choose the sentence written in the passive voice.", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "not linked to an account or sent to IGCS", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
+for marker in ("Screen.LEARNING_HUB", "IGCSE-style practice", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "Solve: 2x + 5 = 17.", "Choose the sentence written in the passive voice.", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "ADD A STUDY TOPIC", "Add to my study plan", "Reset weekly checklist", "not linked to an account or sent to IGCS", "Parent progress sharing will be enabled only after IGCS completes its privacy and safeguarding approval.", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
 print("PASS: Android learning hub includes interactive practice questions and study guidance")
