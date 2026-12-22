@@ -32,6 +32,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -420,6 +421,27 @@ private fun LearningHubScreen() {
                 listOf("Flower", "Roots", "Leaves", "Fruit"),
                 1,
                 "Roots absorb water and minerals from the soil."
+            ),
+            PracticeQuestion(
+                "MATHEMATICS",
+                "What is 8 × 7?",
+                listOf("54", "56", "64", "48"),
+                1,
+                "Eight groups of seven make 56."
+            ),
+            PracticeQuestion(
+                "ENGLISH",
+                "What is the plural of “child”?",
+                listOf("Childs", "Childes", "Children", "Childrens"),
+                2,
+                "“Children” is the irregular plural form of “child”."
+            ),
+            PracticeQuestion(
+                "SCIENCE",
+                "Which state of matter has a fixed shape and fixed volume?",
+                listOf("Gas", "Liquid", "Solid", "Vapour"),
+                2,
+                "A solid keeps its own shape and volume under ordinary conditions."
             )
         )
     }
@@ -454,6 +476,12 @@ private fun LearningHubScreen() {
                 ) { Text("Try again") }
             } else {
                 Text("Question ${questionIndex + 1} of ${questions.size} • ${question.subject}", color = Navy, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                LinearProgressIndicator(
+                    progress = { (questionIndex + 1).toFloat() / questions.size.toFloat() },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = Gold,
+                    trackColor = Paper
+                )
                 Text(question.prompt, color = Ink, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp)
                 question.options.forEachIndexed { index, option ->
                     val chosen = selectedAnswer == index
@@ -470,7 +498,6 @@ private fun LearningHubScreen() {
                 }
                 if (selectedAnswer != null) {
                     val correct = selectedAnswer == question.correctAnswer
-                    if (correct) score += 0
                     Text(
                         if (correct) "Correct!" else "Not quite. The correct answer is ${question.options[question.correctAnswer]}.",
                         color = if (correct) Color(0xFF167344) else Color(0xFFB3261E),
