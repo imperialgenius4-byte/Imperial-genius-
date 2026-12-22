@@ -28,7 +28,11 @@ https://supabase.com/dashboard/project/dywutidgzmwgwigeisxp/auth/users
 
 The dashboard checks the server-controlled app metadata role, and the database independently enforces that same role through row-level security. Do not add the role to User Metadata; users can edit that field themselves. Do not share the password or any secret key in chat or GitHub.
 
-## 3. Final real-world checks
+## 3. Review the privacy information page
+
+The repository now includes `privacy.html`, linked from the website footer. It is explicitly a working draft, not a final legal policy. IGCS must confirm its legal operating name, monitored contact channel, lawful basis, retention period, correction/deletion process and final guardian-consent wording before the form is used with real family data.
+
+## 4. Final real-world checks
 
 - Submit one test enquiry through the live website using test contact details.
 - Confirm the row appears in Supabase and in the administrator dashboard.
