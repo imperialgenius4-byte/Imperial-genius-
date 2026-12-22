@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, STUDY_PLANNER, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, STUDY_PLANNER, FAQ, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -154,6 +154,7 @@ private fun IgcsApp() {
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
                         SectionCard("Study planner", "Create a simple weekly routine and track your study sessions.", Icons.Default.MenuBook) { screen = Screen.STUDY_PLANNER }
+                        SectionCard("Common questions", "Find answers about online tutoring, programmes and family access.", Icons.Default.MenuBook) { screen = Screen.FAQ }
                         SectionCard("Existing family account", "Sign in to an account already registered with IGCS.", Icons.Default.Person) { screen = Screen.SIGN_IN }
                         SectionCard("Privacy information", "Read the current privacy preparation notice and its approval status.", Icons.Default.MenuBook) { screen = Screen.PRIVACY }
                         NoticeCard(
@@ -204,6 +205,10 @@ private fun IgcsApp() {
 
                     Screen.STUDY_PLANNER -> {
                         StudyPlannerScreen()
+                    }
+
+                    Screen.FAQ -> {
+                        FaqScreen()
                     }
 
                     Screen.SIGN_IN -> {
@@ -599,4 +604,20 @@ private fun StudyPlannerScreen() {
     }
     InfoCard("Keep it realistic", "Short, focused sessions are often more useful than trying to study everything at once. Take breaks, ask questions and celebrate steady effort.", "A HEALTHY ROUTINE")
     Text("This checklist stays on this screen during the current app session. It does not save or send learner information.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+}
+
+@Composable
+private fun FaqScreen() {
+    Text("Common questions", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+    Text("Helpful information about IGCS and its online tutoring service.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    InfoCard("Is IGCS a physical school?", "No. IGCS is an online tutoring service. Learning support is delivered remotely; there is no physical campus or walk-in school address represented by this app.", "ABOUT IGCS")
+    InfoCard("What learning stages are supported?", "The programme overview covers Early Learners, Primary Learning Support, and Secondary & Exam Preparation. Specific subjects and learner suitability are confirmed by IGCS.", "PROGRAMMES")
+    InfoCard("How are lessons arranged?", "Lesson format, tutor availability, schedules and any fees must be confirmed directly by IGCS before a family makes an enrolment decision.", "LESSON ARRANGEMENTS")
+    InfoCard("Can a new family register in the app?", "Not yet. New family registration, learner profiles and enquiries are currently closed while IGCS completes its privacy and child-safeguarding review.", "FAMILY ACCESS")
+    InfoCard("Can I sign in if I already have an account?", "Yes. The sign-in screen is for an existing IGCS family account. Signing in does not activate learner records, enrolment or tutor and administrator permissions.", "EXISTING ACCOUNTS")
+    InfoCard("Does the Learning Hub replace tutoring?", "No. The practice quiz and study planner are general learning-support tools. They do not replace a tutor, formal assessment or official examination materials.", "LEARNING SUPPORT")
+    OutlinedButton(onClick = { /* navigation is handled by the app back control */ }, modifier = Modifier.fillMaxWidth(), enabled = false) {
+        Text("Information only — contact details are pending publication")
+    }
+    Text("IGCS will publish confirmed contact and enrolment information when its family services are ready to open.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
