@@ -434,45 +434,45 @@ private fun LearningHubScreen() {
         listOf(
             PracticeQuestion(
                 "MATHEMATICS",
-                "What is 3/4 of 20?",
-                listOf("5", "10", "15", "18"),
-                2,
-                "One quarter of 20 is 5, so three quarters is 5 × 3 = 15."
-            ),
-            PracticeQuestion(
-                "ENGLISH",
-                "Which word is an adjective in this sentence: “The bright star shone”?",
-                listOf("star", "shone", "bright", "the"),
-                2,
-                "“Bright” describes the star, so it is the adjective."
-            ),
-            PracticeQuestion(
-                "SCIENCE",
-                "Which part of a plant mainly absorbs water from the soil?",
-                listOf("Flower", "Roots", "Leaves", "Fruit"),
+                "Solve: 2x + 5 = 17.",
+                listOf("x = 5", "x = 6", "x = 7", "x = 11"),
                 1,
-                "Roots absorb water and minerals from the soil."
+                "Subtract 5 from both sides: 2x = 12. Divide by 2, so x = 6."
             ),
             PracticeQuestion(
                 "MATHEMATICS",
-                "What is 8 × 7?",
-                listOf("54", "56", "64", "48"),
+                "A triangle has a base of 10 cm and a perpendicular height of 6 cm. What is its area?",
+                listOf("16 cm²", "30 cm²", "60 cm²", "120 cm²"),
                 1,
-                "Eight groups of seven make 56."
+                "Area of a triangle = ½ × base × perpendicular height = ½ × 10 × 6 = 30 cm²."
             ),
             PracticeQuestion(
                 "ENGLISH",
-                "What is the plural of “child”?",
-                listOf("Childs", "Childes", "Children", "Childrens"),
-                2,
-                "“Children” is the irregular plural form of “child”."
+                "In the sentence “Although the rain was heavy, the match continued”, which words form the subordinate clause?",
+                listOf("the match continued", "Although the rain was heavy", "the rain was", "the match"),
+                1,
+                "“Although the rain was heavy” cannot stand alone as a complete sentence in this context; it depends on the main clause."
             ),
             PracticeQuestion(
-                "SCIENCE",
-                "Which state of matter has a fixed shape and fixed volume?",
-                listOf("Gas", "Liquid", "Solid", "Vapour"),
-                2,
-                "A solid keeps its own shape and volume under ordinary conditions."
+                "ENGLISH",
+                "Choose the sentence written in the passive voice.",
+                listOf("The class completed the experiment.", "The experiment was completed by the class.", "The class is completing the experiment.", "The class will complete the experiment."),
+                1,
+                "In the passive sentence, the subject receives the action: the experiment was completed."
+            ),
+            PracticeQuestion(
+                "BIOLOGY",
+                "Which word equation represents photosynthesis?",
+                listOf("Glucose + oxygen → carbon dioxide + water", "Carbon dioxide + water → glucose + oxygen", "Oxygen + water → glucose + carbon dioxide", "Glucose + water → oxygen + carbon dioxide"),
+                1,
+                "Using light energy, plants convert carbon dioxide and water into glucose and oxygen."
+            ),
+            PracticeQuestion(
+                "PHYSICS",
+                "A cyclist travels 150 metres in 10 seconds. What is the average speed?",
+                listOf("10 m/s", "15 m/s", "25 m/s", "1500 m/s"),
+                1,
+                "Average speed = distance ÷ time = 150 m ÷ 10 s = 15 m/s."
             )
         )
     }
@@ -483,7 +483,7 @@ private fun LearningHubScreen() {
     val question = questions[questionIndex]
 
     Text("Learning hub", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-    Text("A small place to practise, review and build steady learning habits.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
+    Text("Practise core Mathematics, English and Science skills with short IGCSE-style questions and clear explanations. These are practice questions, not official exam papers.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
     InfoCard("A simple study routine", "1. Choose one topic.  2. Study for 20–25 minutes.  3. Take a short break.  4. Practise questions without looking at notes.  5. Review mistakes and try again.", "STUDY SMART")
     InfoCard("Make learning stick", "Explain a new idea in your own words, use examples, and revisit difficult topics over several days. Ask a trusted adult or tutor when something is unclear.", "LEARNING TIP")
     Card(
@@ -492,7 +492,7 @@ private fun LearningHubScreen() {
         colors = CardDefaults.cardColors(containerColor = Color.White)
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("QUICK KNOWLEDGE CHECK", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text("IGCSE-STYLE PRACTICE", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             if (finished) {
                 Text("Practice complete", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 val percentage = (score * 100) / questions.size
