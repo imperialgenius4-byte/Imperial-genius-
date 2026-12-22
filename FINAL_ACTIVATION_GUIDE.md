@@ -14,6 +14,8 @@ https://github.com/imperialgenius4-byte/Imperial-genius-/settings/pages
 
 The repository already contains a manually triggered GitHub Actions deployment workflow. After Pages is enabled, open the repository's **Actions** tab, select **Deploy IGCS app to GitHub Pages**, choose **Run workflow** on the `main` branch, and start the run. Confirm the workflow completes successfully. The live URL will appear in this settings page and in the deployment workflow.
 
+**Privacy safeguard:** The parent enquiry form is deliberately disabled in the current website build until IGCS approves the privacy notice, monitored contact channel and retention/deletion process. Only after those items are approved should the owner change `IGCS_ENQUIRIES_ENABLED` to `true` in `index.html`, commit the change and rerun the quality checks.
+
 ## 2. Create the first IGCS administrator account
 
 Open the IGCS Supabase project:
