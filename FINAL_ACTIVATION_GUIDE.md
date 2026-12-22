@@ -34,12 +34,12 @@ The website's `privacy.html` is a working draft, not a final legal policy. IGCS 
 - how correction/deletion requests are handled;
 - the final guardian-authorisation and consent wording.
 
-**Safety setting:** Parent enquiry submission remains disabled until these points are approved. This prevents the live site from collecting children's and parents' personal information prematurely. Do not enable the form before approval.
+**Safety setting:** Parent enquiry submission is disabled in the website and at the Supabase database layer. Anonymous and ordinary authenticated roles cannot insert enquiry records. This prevents collection of children's and parents' personal information prematurely. Do not restore INSERT permission or enable the form before the owner approves the policy and safeguarding controls.
 
 ### 3. Complete the live operational test after activation
 
-Once the administrator exists and the privacy notice is approved:
-- enable the enquiry form and rerun repository quality checks;
+Once the administrator exists, the privacy notice is approved, and safeguarding/retention/contact arrangements are documented:
+- prepare and review a separate database migration to restore only the required enquiry INSERT access under an explicit RLS policy, then enable the enquiry form and rerun repository quality checks;
 - submit one test enquiry using test contact details;
 - verify the record appears in Supabase and the admin dashboard;
 - change its status and verify the update persists;
@@ -54,8 +54,9 @@ Once the administrator exists and the privacy notice is approved:
 - Latest automated quality checks: run #73 — success.
 - Supabase project `dywutidgzmwgwigeisxp`: ACTIVE_HEALTHY.
 - Parent enquiry table: row-level security enabled.
-- Public role: insert-only, restricted to new enquiries.
-- Admin read/update: restricted to authenticated users with server-controlled `app_metadata.role = admin`.
+- Public role: no INSERT permission; public enquiry intake is closed.
+- Ordinary authenticated role: no INSERT permission.
+- Admin read/update: restricted by row-level security to authenticated users with server-controlled `app_metadata.role = admin`.
 - Current database counts: zero enquiries and zero Auth users.
 - Supabase project checks: security checks complete with no security findings; two informational unused-index notices only.
 - The admin dashboard is implemented but cannot be fully sign-in tested until the first real IGCS administrator is created.
@@ -64,3 +65,7 @@ Once the administrator exists and the privacy notice is approved:
 ## Future website updates
 
 Changes pushed to the `main` branch automatically trigger the deployment workflow. To manually republish, open the repository's Actions tab, choose **Deploy IGCS app to GitHub Pages**, select **Run workflow** on `main`, and confirm the run succeeds.
+
+## Android production release
+
+The native Android app has a separate signed-release workflow at `.github/workflows/android-release.yml`. It requires the IGCS owner to create and securely back up the signing keystore and configure the four protected repository Actions secrets documented in `android/README.md`. Until those secrets exist, only the installable debug APK can be built. Never commit a keystore or signing password.
