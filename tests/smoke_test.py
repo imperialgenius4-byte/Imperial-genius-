@@ -131,7 +131,7 @@ android_main = ANDROID_MAIN.read_text(encoding="utf-8")
 android_auth = ANDROID_AUTH.read_text(encoding="utf-8")
 android_manifest = ANDROID_MANIFEST.read_text(encoding="utf-8")
 android_build = ANDROID_BUILD.read_text(encoding="utf-8")
-for marker in ("Screen.PROGRAMMES", "Screen.SIGN_IN", "Screen.ACCOUNT", "Screen.PRIVACY", "Privacy information", "registration is temporarily closed", "sign out", "privacy.html"):
+for marker in ("Screen.PARENTS", "ParentInformationScreen", "Information for parents", "family involvement", "Screen.PROGRAMMES", "Screen.SIGN_IN", "Screen.ACCOUNT", "Screen.PRIVACY", "Privacy information", "registration is temporarily closed", "sign out", "privacy.html"):
     if marker.lower() not in android_main.lower():
         fail("Android application flow is missing: " + marker)
 for marker in ("AuthOutcome.SignedIn", "AuthOutcome.Failed", "withContext(Dispatchers.IO)", "callTimeout", "auth/v1/token?grant_type=password"):
@@ -157,7 +157,7 @@ if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
     fail("Android account sign-out must revoke the remote Supabase session")
 if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
     fail("Android session revocation endpoint or bearer authorization is missing")
-if "versionCode 9" not in android_build or "versionName '1.0.8'" not in android_build:
+if "versionCode 10" not in android_build or "versionName '1.0.9'" not in android_build:
     fail("Android version metadata was not incremented")
 for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "passwordVisible = false", "Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()", "Enter a valid email address.") :
     if marker not in android_main:
