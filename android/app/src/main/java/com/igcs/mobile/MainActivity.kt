@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -84,6 +85,11 @@ private fun IgcsApp() {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    BackHandler(enabled = screen != Screen.HOME) {
+        screen = Screen.HOME
+        message = ""
+    }
+
     MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Gold, background = Paper)) {
         Scaffold(
             containerColor = Paper,
@@ -117,6 +123,9 @@ private fun IgcsApp() {
             ) {
                 when (screen) {
                     Screen.HOME -> {
+                        if (message.isNotBlank()) {
+                            Text(message, color = if (messageIsError) Color(0xFFB3261E) else Color(0xFF167344), fontSize = 13.sp)
+                        }
                         Text("Where Every Child Becomes a Genius.", color = Navy, fontSize = 29.sp, lineHeight = 35.sp, fontWeight = FontWeight.Bold)
                         Text("Quality online tutoring, thoughtful guidance and learning that builds confidence.", color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
                         Box(
