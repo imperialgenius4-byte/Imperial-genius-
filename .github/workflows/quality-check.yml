@@ -18,4 +18,4 @@ jobs:
         with:
           python-version: "3.x"
       - name: Run IGCS app checks
-        run: python tests/smoke_test.py
+        run: python tests/smoke_test.py && python tests/js_syntax_check.py
