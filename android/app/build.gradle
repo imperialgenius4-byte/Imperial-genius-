@@ -10,8 +10,8 @@ android {
         applicationId 'com.igcs.mobile'
         minSdk 23
         targetSdk 35
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 3
+        versionName '1.0.2'
         buildConfigField 'String', 'SUPABASE_URL', '"https://dywutidgzmwgwigeisxp.supabase.co"'
         buildConfigField 'String', 'SUPABASE_KEY', '"sb_publishable_W_YJl7MKcAT3RpxlzvXx9w_eIbxjIW-"'
     }
