@@ -1,15 +1,35 @@
-# Installing the IGCS app on Android
+# Installing the IGCS Android app
 
-IGCS is delivered as a Progressive Web App (PWA). Once the owner has enabled GitHub Pages and the live site is available over HTTPS:
+IGCS has a **native Android application** built with Kotlin and Jetpack Compose. It is separate from the website and is not merely a website shortcut.
 
-1. Open the official IGCS website in Chrome on Android.
-2. Open Chrome's three-dot menu.
-3. Choose **Install app** or **Add to Home screen** (the wording depends on the Chrome version).
-4. Confirm the installation.
-5. Open the IGCS icon from the phone's home screen.
+## Install the current test build
 
-If Chrome does not offer installation, first confirm that the live website is using HTTPS and that the web app manifest, icon and service worker load successfully. The browser may require another visit before showing its install option.
+The available APK is a **debug/test build**, not a signed production release.
 
-The PWA currently provides the website shell and basic offline fallback. Parent enquiries still require an internet connection; an offline submission is not queued or sent later. Do not tell parents an enquiry was submitted unless the form displays its successful receipt confirmation.
+1. Open the IGCS GitHub repository: https://github.com/imperialgenius4-byte/Imperial-genius-
+2. Open **Actions**.
+3. Select the successful Android build workflow run.
+4. Under **Artifacts**, download `IGCS-Android-APK`.
+5. Extract the downloaded ZIP file on your Android phone.
+6. Open the extracted APK file and follow Android's prompts. If Android asks, allow your browser or file manager to install apps from that source.
+7. After installation, open **IGCS** from your app list.
 
-For updates, reopen the app while connected to the internet. The service worker checks for updated site files and activates the current app shell.
+Only install the APK downloaded from the official IGCS repository. Android may display a warning because this is a debug build. Do not distribute this test APK as the public production release.
+
+## What the native app currently supports
+
+- IGCS home and online-tutoring introduction.
+- Early years, primary, and secondary/exam-preparation programme descriptions.
+- Existing-account sign-in through Supabase Auth.
+- Signed-in account screen and sign-out.
+- Privacy preparation notice.
+
+New family registration, learner profiles, parent enquiries, tutor operations and administrator operations are not activated. The app must not collect children's information until IGCS approves its privacy and safeguarding arrangements.
+
+## Production release
+
+A signed production APK and Android App Bundle require the IGCS owner's private signing keystore and four protected GitHub Actions secrets. See [android/README.md](android/README.md) for the exact names and secure setup instructions. The signing key must never be committed to the repository or shared in chat.
+
+## Optional website installation
+
+The website can also be installed separately as a Progressive Web App (PWA) from Chrome. That creates a website-based home-screen app; it is **not** the native Android APK described above. The PWA's offline fallback does not submit or queue enquiries.
