@@ -37,7 +37,9 @@ python tests/smoke_test.py
 
 The automated check verifies internal links, required enquiry fields, the Supabase submission integration, protected admin interface markers, absence of privileged database keys, privacy page presence and PWA assets.
 
-See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for the exact one-time GitHub Pages and administrator account setup steps. See [ANDROID_APP_INSTALLATION.md](ANDROID_APP_INSTALLATION.md) for installing the PWA on Android after publication.\n\n## School content to confirm
+See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for the exact one-time GitHub Pages and administrator account setup steps. See [ANDROID_APP_INSTALLATION.md](ANDROID_APP_INSTALLATION.md) for installing the PWA on Android after publication.
+
+## School content to confirm
 
 Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
 
@@ -46,6 +48,4 @@ Named tutor profiles, verified qualifications, actual contact details, programme
 
 See [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) for enquiry-handling practices, administrator security boundaries, incident response and live test steps. Use dummy data until the privacy notice and IGCS operational details are approved.
 
-## School content to confirm
 
-Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
