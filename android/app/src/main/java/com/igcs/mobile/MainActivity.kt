@@ -464,7 +464,18 @@ private fun LearningHubScreen() {
             Text("QUICK KNOWLEDGE CHECK", color = Color(0xFF1D4F91), fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             if (finished) {
                 Text("Practice complete", color = Navy, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                Text("You scored $score out of ${questions.size}. Review the explanations and have another go.", color = Ink, fontSize = 14.sp)
+                val percentage = (score * 100) / questions.size
+                Text("You scored $score out of ${questions.size} ($percentage%).", color = Ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    when {
+                        percentage == 100 -> "Excellent work! You answered every question correctly."
+                        percentage >= 60 -> "Good progress. Review the explanations and keep practising."
+                        else -> "Keep going. Review each explanation and try again — mistakes help us learn."
+                    },
+                    color = Ink,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
+                )
                 Button(
                     onClick = {
                         questionIndex = 0
