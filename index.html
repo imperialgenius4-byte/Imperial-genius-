@@ -44,7 +44,7 @@
 const $=id=>document.getElementById(id);
 // Keep collection disabled until the IGCS owner approves the privacy notice, contact channel and retention process.
 const IGCS_ENQUIRIES_ENABLED = false;
-if(!IGCS_ENQUIRIES_ENABLED){$('enquirySubmit').disabled=true;}else{$('enquiryLaunchHold').style.display='none';}
+if(!IGCS_ENQUIRIES_ENABLED){$('enquiryForm').querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=true);}else{$('enquiryForm').querySelectorAll('input,select,textarea,button').forEach(el=>el.disabled=false);$('enquiryLaunchHold').style.display='none';}
 const menuButton=$('menuBtn');
 const navLinks=$('navlinks');
 function setMenuOpen(open){navLinks.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
