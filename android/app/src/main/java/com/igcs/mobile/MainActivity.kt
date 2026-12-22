@@ -536,6 +536,48 @@ private fun LearningHubScreen() {
                 listOf("10 m/s", "15 m/s", "25 m/s", "1500 m/s"),
                 1,
                 "Average speed = distance ÷ time = 150 m ÷ 10 s = 15 m/s."
+            ),
+            PracticeQuestion(
+                "CHEMISTRY",
+                "Which subatomic particle has a negative electrical charge?",
+                listOf("Proton", "Neutron", "Electron", "Nucleus"),
+                2,
+                "Electrons carry a negative charge. Protons are positive and neutrons have no electrical charge."
+            ),
+            PracticeQuestion(
+                "BIOLOGY",
+                "Which cell structure controls what enters and leaves the cell?",
+                listOf("Cell membrane", "Cell wall", "Cytoplasm", "Vacuole"),
+                0,
+                "The cell membrane controls the movement of substances into and out of the cell."
+            ),
+            PracticeQuestion(
+                "PHYSICS",
+                "A 12 V supply is connected across a 4 Ω resistor. What current flows?",
+                listOf("2 A", "3 A", "8 A", "48 A"),
+                1,
+                "Using V = I × R, current I = V ÷ R = 12 ÷ 4 = 3 A."
+            ),
+            PracticeQuestion(
+                "MATHEMATICS",
+                "A bag costs £80 and is reduced by 15%. What is the sale price?",
+                listOf("£12", "£65", "£68", "£75"),
+                2,
+                "15% of £80 is £12. Subtract the reduction: £80 − £12 = £68."
+            ),
+            PracticeQuestion(
+                "ENGLISH",
+                "Choose the sentence with the apostrophe used correctly.",
+                listOf("The students books are here.", "The student's books are here. (one student)", "The students's books are here.", "The student book's are here."),
+                1,
+                "For one student, the possessive form is student's. For several students, it would be students'."
+            ),
+            PracticeQuestion(
+                "PHYSICS",
+                "What is the SI unit of force?",
+                listOf("Joule", "Watt", "Newton", "Pascal"),
+                2,
+                "Force is measured in newtons (N). A joule measures energy and a watt measures power."
             )
         )
     }
