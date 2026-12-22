@@ -54,6 +54,7 @@ fun IgcsApp() {
     var busy by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf("") }
     var signedIn by remember { mutableStateOf(false) }
+    var accessToken by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Gold, background = Color(0xFFF5F7FB))) {
@@ -116,9 +117,10 @@ fun IgcsApp() {
                     }
                     "account" -> {
                         Text("Welcome to IGCS", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-                        InfoCard("Parent account", "You are signed in. Your learner dashboard will be available when the secure learner-profile database and approved consent flow are activated.")
+                        InfoCard("Parent account", "You are signed in. Your secure session is active for this app session.")
+                        InfoCard("Learner profiles", "Learner profile creation remains paused until IGCS approves its child-data privacy notice and consent process.")
                         InfoCard("Next step", "Contact IGCS through its official verified channel for programme availability and enrolment.")
-                        OutlinedButton(onClick = { signedIn = false; page = "home" }, modifier = Modifier.fillMaxWidth()) { Text("Sign out") }
+                        OutlinedButton(onClick = { signedIn = false; accessToken = ""; page = "home" }, modifier = Modifier.fillMaxWidth()) { Text("Sign out") }
                     }
                 }
                 Spacer(Modifier.height(24.dp))
@@ -147,7 +149,7 @@ private fun InfoCard(title: String, description: String) {
     }
 }
 
-private fun authenticate(email: String, password: String, signup: Boolean, name: String): Pair<String, Boolean> {
+private fun authenticate(email: String, password: String, signup: Boolean, name: String): Triple<String, Boolean, String> {
     return try {
         val endpoint = if (signup) "/auth/v1/signup" else "/auth/v1/token?grant_type=password"
         val payload = JSONObject().put("email", email).put("password", password)
@@ -158,12 +160,12 @@ private fun authenticate(email: String, password: String, signup: Boolean, name:
         client.newCall(request).execute().use { response ->
             val json = JSONObject(response.body?.string().orEmpty())
             if (response.isSuccessful) {
-                if (signup && !json.has("access_token")) "Check your email to confirm your account." to false
-                else "Signed in successfully." to true
+                if (signup && !json.has("access_token")) Triple("Check your email to confirm your account.", false, "")
+                else Triple("Signed in successfully.", true, json.optString("access_token"))
             } else {
                 val message = json.optString("msg", json.optString("message", json.optString("error_description", "Request failed. Check your details and try again.")))
-                message.take(180) to false
+                Triple(message.take(180), false, "")
             }
         }
-    } catch (_: Exception) { "Could not connect. Check your internet connection and try again." to false }
+    } catch (_: Exception) { Triple("Could not connect. Check your internet connection and try again.", false, "") }
 }
