@@ -11,13 +11,16 @@ class SiteParser(HTMLParser):
         super().__init__()
         self.ids = []
         self.targets = []
-        self.required = set()\n        self.controls = []
+        self.required = set()
+        self.controls = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.targets.append(attrs["href"][1:])
+        if tag in ("input", "select", "textarea", "button"):
+            self.controls.append(attrs)
         if tag in ("input", "select", "textarea") and "required" in attrs:
             self.required.add(attrs.get("id") or attrs.get("name"))
 
