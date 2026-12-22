@@ -88,7 +88,7 @@ if 'href="privacy.html" target="_blank" rel="noopener"' not in source:
 if "const IGCS_ENQUIRIES_ENABLED = false" not in source or "if(!IGCS_ENQUIRIES_ENABLED)" not in source or 'id="enquiryLaunchHold"' not in source:
     fail("Family data collection must remain disabled until IGCS privacy approval")
 for field_id in ("website", "parent", "phone", "email", "childName", "childAge", "stage", "programme", "message", "consent", "enquirySubmit"):
-    field_tag = next((tag for tag in SiteParserWithTags(source).controls if tag.get("id") == field_id), None)
+    field_tag = next((tag for tag in parser.controls if tag.get("id") == field_id), None)
     if field_tag is None or "disabled" not in field_tag:
         fail("Enquiry control must be disabled in the original HTML: " + field_id)
 
