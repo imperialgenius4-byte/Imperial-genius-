@@ -85,6 +85,8 @@ for phrase in ("Retention and deletion", "Questions or privacy requests", "owner
         fail("Privacy draft is missing required review section: " + phrase)
 if 'href="privacy.html" target="_blank" rel="noopener"' not in source:
     fail("Inline privacy information link missing beside enquiry form")
+if "const IGCS_ENQUIRIES_ENABLED = false" not in source or "if(!IGCS_ENQUIRIES_ENABLED)" not in source or 'id="enquiryLaunchHold"' not in source:
+    fail("Family data collection must remain disabled until IGCS privacy approval")
 
 manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
 for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js", "privacy.html"):
