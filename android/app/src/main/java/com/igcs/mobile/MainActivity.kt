@@ -312,12 +312,13 @@ private fun IgcsApp() {
                     Screen.PRIVACY -> {
                         Text("Privacy information", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
                         NoticeCard(
-                            title = "Working draft — not yet approved",
-                            body = "The IGCS privacy notice is still awaiting owner review. IGCS must confirm its official operating details, lawful basis, contact channel, data-retention and deletion process, and parent or guardian authorisation wording before collecting new family information."
+                            title = "Working draft — operational details still being completed",
+                            body = "The IGCS operator has approved the privacy contact, collection of only information necessary for tutoring, parent or legal guardian authorisation before child registration, and requests by parents or guardians to correct or delete a child's information. The lawful basis, retention period and operational deletion procedure still need to be documented before family data collection opens."
                         )
-                        InfoCard("Information and purpose", "The planned enquiry process may use parent or guardian contact details and limited learner information to respond to tutoring enquiries. The public enquiry form is currently disabled.", "COLLECTION STATUS")
+                        InfoCard("Operator and contact", "IGCS is operated by Afolabi Medina, Imperial Genius. Parents and guardians can contact imperialgenius4@gmail.com with privacy questions or requests.", "PRIVACY CONTACT")
+                        InfoCard("Information and purpose", "IGCS intends to collect only the minimum parent, guardian and learner information needed to arrange tutoring and respond to enquiries. The public enquiry form is currently disabled.", "COLLECTION STATUS")
+                        InfoCard("Parent and guardian rights", "A parent or legal guardian must authorise a child's registration. Parents and guardians may request correction or deletion of a child's personal information by contacting imperialgenius4@gmail.com. IGCS must verify authority and complete a secure request process before this service opens.", "FAMILY SAFEGUARDS")
                         InfoCard("Storage and access", "Enquiry records are intended to be stored in the IGCS Supabase database with access limited to authorised administrators. Public and ordinary authenticated users currently cannot create enquiry records.", "DATA SECURITY")
-                        InfoCard("Your choices", "A final retention period and process for access, correction and deletion requests must be approved and published before the enquiry service opens.", "PARENT / GUARDIAN RIGHTS")
                         Button(
                             onClick = {
                                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://imperialgenius4-byte.github.io/Imperial-genius-/privacy.html")))
