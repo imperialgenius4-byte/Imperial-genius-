@@ -1,51 +1,57 @@
-# IGCS online tutoring app
+# IGCS — Imperial Genius Child School
 
-**Imperial Genius Child School — Where Every Child Becomes a Genius.**
+**Where Every Child Becomes a Genius.**
 
-A responsive, installable online tutoring website/app for IGCS with:
-- Online tutoring overview, learning programmes and tutor information.
-- Parent/guardian enquiry form (disabled at both the website and database layers pending owner privacy and safeguarding approval).
-- Supabase Auth sign-in interface for IGCS administrators.
-- Administrator enquiry list, status counts, refresh and status updates.
-- Draft privacy information page linked from the website (school review required before launch).
-- Progressive Web App manifest, SVG icon and offline shell caching.
-- GitHub Actions quality checks and GitHub Pages deployment workflow.
+IGCS is an online tutoring service. This repository contains two distinct client experiences:
 
-## Backend connection
+1. **Native Android app** — Kotlin and Jetpack Compose, with its own Android application package (`com.igcs.mobile`). Build and installation instructions: [android/README.md](android/README.md) and [ANDROID_APP_INSTALLATION.md](ANDROID_APP_INSTALLATION.md).
+2. **Website / Progressive Web App** — a responsive web experience with an installable PWA shell, published separately through GitHub Pages.
 
-The production Supabase project is configured at `dywutidgzmwgwigeisxp`. The browser uses a Supabase publishable key only; no service-role or secret key is included in the public website.
+The native Android app is not just a wrapper around the website.
 
-The `parent_enquiries` table has row-level security. Public and ordinary authenticated users currently cannot insert enquiries. Authenticated administrators with server-controlled `app_metadata.role = admin` can read and update existing enquiries. Public enquiry intake is deliberately disabled at both the website and database layers until the IGCS owner approves the privacy notice, contact channel, retention/deletion process and safeguarding arrangements.
+## Current features
 
-## Administrator setup still required
+- Online tutoring overview and learning programme descriptions.
+- Native Android home, programme, existing-account sign-in, account and privacy screens.
+- Supabase Auth password sign-in in the native app.
+- Website administrator dashboard with enquiry list, status counts, refresh and status updates.
+- Parent/guardian enquiry form, deliberately disabled pending owner privacy and safeguarding approval.
+- Draft privacy information page.
+- PWA manifest, SVG icon and offline shell caching.
+- GitHub Actions quality, website deployment and Android build workflows.
 
-The dashboard is implemented, but an authorised school administrator account must be provisioned in Supabase Auth and assigned the server-controlled app metadata role `admin`. Do not use user-editable profile metadata for this role. Do not share passwords or secret keys in this repository.
+## Backend connection and safety
 
-Until an administrator account is provisioned and the live website is tested, the dashboard and end-to-end enquiry flow are not considered launch-verified.
+The production Supabase project is configured at `dywutidgzmwgwigeisxp`. Client applications use a Supabase publishable key only; no service-role or secret key is included in public client code.
 
-## Deployment
+The `parent_enquiries` table has row-level security. Public and ordinary authenticated users currently cannot insert enquiries. Authenticated administrators with server-controlled `app_metadata.role = admin` can read and update enquiries. Public intake remains disabled until IGCS approves its privacy notice, contact channel, retention/deletion process and safeguarding arrangements.
 
-The repository includes a manually triggered GitHub Actions workflow at `.github/workflows/deploy.yml` to publish the static site to GitHub Pages. The parent enquiry form is intentionally disabled until privacy approval. The workflow requires GitHub Pages to be enabled for the repository and the workflow run to succeed. The published URL is shown in the repository's **Settings → Pages** and deployment environment.
+## Administrator activation still required
+
+The dashboard is implemented, but no administrator account is currently provisioned in Supabase Auth. The IGCS owner must create an account using an IGCS-controlled email and assign `{"role":"admin"}` in **App Metadata**, never User Metadata. Do not share passwords or secret keys in this repository or chat.
+
+## Android build and release
+
+The Android workflow produces an installable debug APK for testing. A signed production APK and Android App Bundle require the IGCS owner's private signing keystore and four protected GitHub Actions secrets. See [android/README.md](android/README.md). Do not distribute the debug APK as a production release.
+
+## Website deployment
+
+The website is published at:
+
+https://imperialgenius4-byte.github.io/Imperial-genius-/
+
+The repository includes a manually triggered GitHub Pages workflow at `.github/workflows/deploy.yml`. Changes to the main branch may also trigger configured deployment and quality workflows.
 
 ## Quality checks
 
-Run the smoke test with:
+Run:
 
 ```bash
 python tests/smoke_test.py
 ```
 
-The automated check verifies internal links, required enquiry fields, the Supabase submission integration, protected admin interface markers, absence of privileged database keys, privacy page presence and PWA assets.
+See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for activation steps and [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) for operational safeguards.
 
-See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for the exact one-time GitHub Pages and administrator account setup steps. See [ANDROID_APP_INSTALLATION.md](ANDROID_APP_INSTALLATION.md) for installing the PWA on Android after publication.
+## School information still to confirm
 
-## School content to confirm
-
-Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
-
-
-## Operations and launch preparation
-
-See [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) for enquiry-handling practices, administrator security boundaries, incident response and live test steps. Use dummy data until the privacy notice and IGCS operational details are approved.
-
-
+IGCS must approve actual contact details, verified tutor identities and qualifications, programme availability, age guidance, the final privacy notice, retention period and guardian authorisation wording. No physical school address, staff identity or contact detail is invented. Referral workflows are out of scope unless IGCS explicitly requests them.
