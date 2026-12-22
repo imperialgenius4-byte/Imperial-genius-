@@ -56,6 +56,10 @@ if 'href="privacy.html"' not in source:
     fail("Privacy information link missing from website")
 if "working privacy notice" not in (ROOT / "privacy.html").read_text(encoding="utf-8"):
     fail("Privacy page must clearly identify its draft/review status")
+if "parent or legal guardian making this enquiry" not in source:
+    fail("Guardian confirmation wording missing from enquiry form")
+if 'href="privacy.html" target="_blank" rel="noopener"' not in source:
+    fail("Inline privacy information link missing beside enquiry form")
 
 manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
 for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js", "privacy.html"):
