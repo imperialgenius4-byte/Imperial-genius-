@@ -188,11 +188,13 @@ print("PASS: Android Learning Hub includes clear IGCSE-style Maths, English, Bio
 if "IGCSE exam technique" not in android_main or "command words" not in android_main:
     fail("Android Learning Hub must include simple IGCSE exam technique guidance")
 print("PASS: Android Learning Hub includes IGCSE exam technique guidance")
-if "plannerCompleted = remember { mutableStateListOf<Boolean>()" not in android_main or "StudyPlannerScreen(plannerCompleted)" not in android_main:
-    fail("Android weekly planner progress must survive navigation between app screens")
-if "remains available while you move between app screens during this session" not in android_main:
-    fail("Android planner must accurately explain how long checklist progress is retained")
-print("PASS: Android weekly planner progress remains available during in-app navigation")
+if "getSharedPreferences(\"igcs_study_planner\", Context.MODE_PRIVATE)" not in android_main or "plannerPreferences.getBoolean(\"day_$index\", false)" not in android_main:
+    fail("Android weekly planner must restore its checklist from private on-device storage")
+if "plannerPreferences.edit().putBoolean(\"day_$index\", checked).apply()" not in android_main or "saveCompletion(index, false)" not in android_main:
+    fail("Android weekly planner must save checked items and clear them when reset")
+if "not linked to an account or sent to IGCS" not in android_main:
+    fail("Android planner must explain that checklist data stays on the device")
+print("PASS: Android weekly study planner saves locally, restores after restart and supports reset")
 print("PASS: Android study planner tracks weekly checklist progress without collecting learner data")
 print("PASS: Android FAQ explains online-only tutoring and current family-service safeguards")
 
