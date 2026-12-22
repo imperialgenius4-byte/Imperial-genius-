@@ -15,6 +15,20 @@ android {
         buildConfigField 'String', 'SUPABASE_URL', '"https://dywutidgzmwgwigeisxp.supabase.co"'
         buildConfigField 'String', 'SUPABASE_KEY', '"sb_publishable_W_YJl7MKcAT3RpxlzvXx9w_eIbxjIW-"'
     }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('IGCS_KEYSTORE_PATH') ?: "${rootDir}/missing-release-key.jks")
+            storePassword System.getenv('IGCS_KEYSTORE_PASSWORD') ?: ''
+            keyAlias System.getenv('IGCS_KEY_ALIAS') ?: ''
+            keyPassword System.getenv('IGCS_KEY_PASSWORD') ?: ''
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
     buildFeatures { compose true; buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }
