@@ -191,6 +191,10 @@ private fun IgcsApp() {
                         InfoCard("Early Learners", "Playful, guided support for early literacy, numeracy, communication and discovery.", "EARLY YEARS")
                         InfoCard("Primary Learning Support", "Structured support to strengthen core subjects, confidence and independent study habits.", "PRIMARY")
                         InfoCard("Secondary & Exam Preparation", "Subject-focused tutoring, revision strategies and guided preparation for assessments.", "SECONDARY")
+                        InfoCard("Building strong foundations", "Early learning support can focus on recognising letters and sounds, early reading, number sense, counting, communication and curiosity through age-appropriate activities.", "EARLY LEARNERS")
+                        InfoCard("Strengthening core skills", "Primary learning support can reinforce reading comprehension, writing, numeracy, problem-solving and the confidence to explain how an answer was reached.", "PRIMARY")
+                        InfoCard("Preparing with confidence", "Secondary learners can benefit from topic review, structured revision, practice questions, identifying knowledge gaps and learning how to manage study time.", "SECONDARY")
+                        InfoCard("Progress through feedback", "Helpful learning feedback identifies what is understood, what needs more practice and a practical next step. Specific progress reporting arrangements are confirmed by IGCS.", "LEARNING APPROACH")
                         NoticeCard(
                             title = "Programme availability",
                             body = "Subjects, tutor matching, lesson format, schedules and availability are confirmed directly by IGCS. Enquiry submissions are not currently open."
