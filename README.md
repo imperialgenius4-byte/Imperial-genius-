@@ -40,3 +40,12 @@ The automated check verifies internal links, required enquiry fields, the Supaba
 See [FINAL_ACTIVATION_GUIDE.md](FINAL_ACTIVATION_GUIDE.md) for the exact one-time GitHub Pages and administrator account setup steps.\n\n## School content to confirm
 
 Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
+
+
+## Operations and launch preparation
+
+See [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) for enquiry-handling practices, administrator security boundaries, incident response and live test steps. Use dummy data until the privacy notice and IGCS operational details are approved.
+
+## School content to confirm
+
+Named tutor profiles, verified qualifications, actual contact details, programme availability, age guidance, privacy notice, data retention period and guardian consent wording must be confirmed by IGCS before public launch. No staff identities or contact details are invented.
