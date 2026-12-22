@@ -124,5 +124,5 @@ adminEl('adminLogin').addEventListener('submit',async e=>{e.preventDefault();con
 adminEl('adminSignOut').addEventListener('click',async()=>{await adminClient.auth.signOut();await showAdminSession(null);adminMessage('You have signed out.');});
 adminEl('refreshEnquiries').addEventListener('click',refreshEnquiries);
 const {data:{session}}=await adminClient.auth.getSession();await showAdminSession(session);
-adminClient.auth.onAuthStateChange((_event,session)=>{showAdminSession(session);});
+adminClient.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){adminEl('adminWorkspace').classList.add('hidden');adminEl('adminLogin').classList.remove('hidden');}});
 </script></body></html>
