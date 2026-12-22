@@ -16,6 +16,8 @@ The dashboard intentionally has no public administrator sign-up. A school-owned 
 
 No administrator email or password has been hard-coded into this repository.
 
+- Database validation constraints enforce the enquiry age range, field lengths and allowed status values.
+
 ## Launch verification still required
 
 1. Test a real parent enquiry through the published HTTPS website and verify the row appears in Supabase.
