@@ -215,6 +215,19 @@ if "android/app/build/outputs/apk/debug/SHA256SUMS.txt" not in android_build_wor
     fail("Android APK artifact must include its SHA-256 checksum")
 print("PASS: Android test APK artifact includes a SHA-256 integrity checksum")
 
+release_workflow = (ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
+for required_release_check in (
+    "Validate restored signing keystore",
+    "keytool -list",
+    "Verify release signatures and generate checksums",
+    "apksigner verify --verbose --print-certs",
+    "jarsigner -verify",
+    "SHA256SUMS.txt",
+):
+    if required_release_check not in release_workflow:
+        fail(f"Android signed release workflow is missing: {required_release_check}")
+print("PASS: signed Android release validates its keystore and verifies APK/AAB signatures and checksums")
+
 print("PASS: signed Android production release workflow is gated by protected repository secrets")
 
 activation_text = (ROOT / "FINAL_ACTIVATION_GUIDE.md").read_text(encoding="utf-8")
