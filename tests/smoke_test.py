@@ -52,8 +52,13 @@ if "service_role" in source or "SUPABASE_SECRET_KEY" in source:
 if 'rel="manifest"' not in source or "navigator.serviceWorker.register('./sw.js')" not in source:
     fail("PWA manifest or service worker is not connected")
 
+if 'href="privacy.html"' not in source:
+    fail("Privacy information link missing from website")
+if "working privacy notice" not in (ROOT / "privacy.html").read_text(encoding="utf-8"):
+    fail("Privacy page must clearly identify its draft/review status")
+
 manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js"):
+for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js", "privacy.html"):
     if not (ROOT / asset).is_file():
         fail("Required asset missing: " + asset)
 if not manifest.get("name") or not manifest.get("start_url"):
