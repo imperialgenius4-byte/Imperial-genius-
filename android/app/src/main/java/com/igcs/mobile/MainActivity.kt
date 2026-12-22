@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, ABOUT, PROGRAMMES, LEARNING_HUB, STUDY_PLANNER, FAQ, SIGN_IN, ACCOUNT, PRIVACY }
+private enum class Screen { HOME, ABOUT, PROGRAMMES, IGCSE_GUIDE, LEARNING_HUB, STUDY_PLANNER, FAQ, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -169,6 +169,8 @@ private fun IgcsApp() {
                         }
                         SectionCard("About IGCS", "Discover our purpose, learning approach and online tutoring model.", Icons.Default.MenuBook) { screen = Screen.ABOUT }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
+                        SectionCard("What is IGCSE?", "Understand the qualification, subjects, exams and how to prepare.", Icons.Default.MenuBook) { screen = Screen.IGCSE_GUIDE }
+                        SectionCard("Chat with the owner", "Send a message directly to the IGCS owner.", Icons.Default.Person) { openOwnerEmail(context) }
                         SectionCard("Learning hub", "Try short practice questions and build a healthy study routine.", Icons.Default.MenuBook) { screen = Screen.LEARNING_HUB }
                         SectionCard("Study planner", "Create a simple weekly routine and track your study sessions.", Icons.Default.MenuBook) { screen = Screen.STUDY_PLANNER }
                         SectionCard("Common questions", "Find answers about online tutoring, programmes and family access.", Icons.Default.MenuBook) { screen = Screen.FAQ }
@@ -218,6 +220,10 @@ private fun IgcsApp() {
                         OutlinedButton(onClick = { screen = Screen.SIGN_IN }, modifier = Modifier.fillMaxWidth()) {
                             Text("Existing family account sign in")
                         }
+                    }
+
+                    Screen.IGCSE_GUIDE -> {
+                        IGCSEGuideScreen(onContactOwner = { openOwnerEmail(context) })
                     }
 
                     Screen.LEARNING_HUB -> {
