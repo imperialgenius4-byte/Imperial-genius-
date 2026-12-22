@@ -160,11 +160,12 @@ for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "pa
         fail("Android sign-in keyboard or password cleanup is missing: " + marker)
 print("PASS: Android sign-out revokes the remote Supabase session")
 print("PASS: Android sign-in keyboard actions and password cleanup")
-for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information"):
+for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
 print("PASS: Android learning hub includes interactive practice questions and study guidance")
 print("PASS: Android study planner tracks weekly checklist progress without collecting learner data")
+print("PASS: Android FAQ explains online-only tutoring and current family-service safeguards")
 
 release_workflow = (ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
 for secret in ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"):
