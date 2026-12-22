@@ -14,7 +14,7 @@ The GitHub Actions workflow builds the debug APK, generates `SHA256SUMS.txt`, an
 
 ## Application identity
 
-- Current app version: 1.0.7 (version code 8)
+- Current app version: 1.0.8 (version code 9)
 
 - Application ID: `com.igcs.mobile`
 - Minimum Android version: API 23
@@ -28,7 +28,7 @@ The GitHub Actions workflow builds the debug APK, generates `SHA256SUMS.txt`, an
 - IGCS home and service introduction
 - About IGCS, its online tutoring model and official motto
 - Early years, primary and secondary/exam-preparation programme descriptions
-- Learning hub with study guidance, a six-question interactive practice quiz, progress indicator and percentage score
+- Learning hub with study guidance, a 12-question interactive practice quiz with subject filters, explanations, progress indicator and percentage score
 - Study planner with starter IGCSE topics, custom subject/topic entry, a seven-day rotating plan, completion progress and private on-device persistence; users can reset completion at any time
 - Common questions covering the online tutoring model, programme stages, lesson arrangements and family-service safeguards
 - Sign-in for an existing IGCS family account, including email-format validation
