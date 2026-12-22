@@ -672,3 +672,30 @@ private fun FaqScreen() {
     InfoCard("Does the Learning Hub replace tutoring?", "No. The practice quiz and study planner are general learning-support tools. They do not replace a tutor, formal assessment or official examination materials.", "LEARNING SUPPORT")
     NoticeCard("Contact information", "IGCS will publish confirmed contact and enrolment information when its family services are ready to open.")
 }
+
+
+private fun openOwnerEmail(context: Context) {
+    val intent = Intent(Intent.ACTION_SENDTO).apply {
+        data = Uri.parse("mailto:imperialgenius4@gmail.com")
+        putExtra(Intent.EXTRA_SUBJECT, "Message to IGCS")
+    }
+    if (intent.resolveActivity(context.packageManager) != null) {
+        context.startActivity(intent)
+    }
+}
+
+@Composable
+private fun IGCSEGuideScreen(onContactOwner: () -> Unit) {
+    Text("What is IGCSE?", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+    Text("IGCSE means International General Certificate of Secondary Education. It is an internationally recognised qualification usually studied by secondary-school learners. It helps students build subject knowledge and prepare for further education.", color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
+    InfoCard("How does it work?", "Learners study a selection of subjects. Each subject has its own syllabus and assessment structure. Depending on the subject and exam board, assessment may include written examinations, practical work, coursework or other components.", "THE BASICS")
+    InfoCard("Which subjects can I study?", "Common subject areas include Mathematics, English, Biology, Chemistry, Physics, ICT or Computer Science, Business Studies, Economics, Geography and languages. The exact subjects offered depend on the examination board and school or tutor arrangements.", "SUBJECTS")
+    InfoCard("What are exam boards?", "Organisations such as Cambridge International and Pearson Edexcel provide their own syllabuses, subject specifications and examination arrangements. Always check the correct syllabus and exam-board requirements for your course.", "EXAM BOARDS")
+    InfoCard("How should I prepare?", "Read the syllabus, make a realistic weekly study plan, learn one topic at a time, practise questions, review mistakes and use past papers from the correct exam board and examination session.", "STUDY PLAN")
+    InfoCard("What do command words mean?", "State or identify means give a short answer. Describe means give features. Explain means give reasons. Compare means show similarities and differences. Evaluate means make a reasoned judgement using evidence.", "EXAM SKILLS")
+    InfoCard("A useful reminder", "IGCSE is a qualification, not a single subject or one universal exam. Subject content, grading and assessment details vary by exam board and syllabus.", "REMEMBER")
+    Button(onClick = onContactOwner, modifier = Modifier.fillMaxWidth()) {
+        Text("Ask IGCS about IGCSE tutoring")
+    }
+    Text("For official syllabus details, check the website of the exam board named by your school or examination centre.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+}
