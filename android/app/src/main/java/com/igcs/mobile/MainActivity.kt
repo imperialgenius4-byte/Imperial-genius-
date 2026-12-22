@@ -486,6 +486,7 @@ private fun LearningHubScreen() {
     Text("Practise core Mathematics, English and Science skills with short IGCSE-style questions and clear explanations. These are practice questions, not official exam papers.", color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
     InfoCard("A simple study routine", "1. Choose one topic.  2. Study for 20–25 minutes.  3. Take a short break.  4. Practise questions without looking at notes.  5. Review mistakes and try again.", "STUDY SMART")
     InfoCard("Make learning stick", "Explain a new idea in your own words, use examples, and revisit difficult topics over several days. Ask a trusted adult or tutor when something is unclear.", "LEARNING TIP")
+    InfoCard("IGCSE exam technique", "Read each question carefully. Pay attention to command words: describe means give features, explain means give reasons, compare means show similarities and differences, and evaluate means make a judgement using evidence. Show your working in calculations and check units.", "EXAM SKILLS")
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
