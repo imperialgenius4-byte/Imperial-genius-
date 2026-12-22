@@ -12,7 +12,11 @@ This guide is for the authorised IGCS owner and administrators. IGCS is an onlin
 - Confirm actual programmes, age guidance, lesson delivery, scheduling and availability.
 - Create the first administrator account using an IGCS-controlled email. Set `app_metadata.role` to `admin` in Supabase Auth; never use user-editable `user_metadata` for access control.
 
-## Daily enquiry handling
+## Enquiry handling after formal activation
+
+**Current state: intake is closed.** The public form is disabled and the database currently denies both anonymous and ordinary authenticated inserts. Do not ask families to submit real details or promise that an enquiry has been received.
+
+After the IGCS owner approves the privacy notice and safeguarding process, and the owner explicitly authorises reopening intake, run the complete activation and security tests first. Then:
 
 1. An authorised administrator signs in through the Admin section.
 2. Review new enquiries and contact the parent/guardian using the details they supplied.
@@ -31,7 +35,7 @@ This guide is for the authorised IGCS owner and administrators. IGCS is an onlin
 
 ## Test procedure
 
-Use dummy details only until the privacy notice and operational process are approved.
+Use dummy details only until the privacy notice and operational process are approved. While intake is closed, verify that anonymous and ordinary authenticated INSERT attempts are denied; do not create a real family enquiry.
 
 - Submit a valid test enquiry and verify that the form reports success only after the database returns a successful response.
 - Confirm the record appears for an authorised administrator.
