@@ -185,6 +185,9 @@ for marker in ("A triangle has a base of 10 cm", "Although the rain was heavy", 
     if marker.lower() not in android_main.lower():
         fail("Android IGCSE-style practice is missing: " + marker)
 print("PASS: Android Learning Hub includes clear IGCSE-style Maths, English, Biology and Physics practice")
+if "IGCSE exam technique" not in android_main or "command words" not in android_main:
+    fail("Android Learning Hub must include simple IGCSE exam technique guidance")
+print("PASS: Android Learning Hub includes IGCSE exam technique guidance")
 print("PASS: Android study planner tracks weekly checklist progress without collecting learner data")
 print("PASS: Android FAQ explains online-only tutoring and current family-service safeguards")
 
