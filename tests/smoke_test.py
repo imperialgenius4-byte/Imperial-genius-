@@ -157,7 +157,7 @@ if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
     fail("Android account sign-out must revoke the remote Supabase session")
 if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
     fail("Android session revocation endpoint or bearer authorization is missing")
-if "versionCode 4" not in android_build or "versionName '1.0.3'" not in android_build:
+if "versionCode 5" not in android_build or "versionName '1.0.4'" not in android_build:
     fail("Android version metadata was not incremented")
 for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "passwordVisible = false", "Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()", "Enter a valid email address.") :
     if marker not in android_main:
