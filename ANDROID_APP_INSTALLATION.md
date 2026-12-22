@@ -19,10 +19,13 @@ Only install the APK downloaded from the official IGCS repository. Android may d
 ## What the native app currently supports
 
 - IGCS home and online-tutoring introduction.
+- About IGCS, its official motto, and online tutoring model.
 - Early years, primary, and secondary/exam-preparation programme descriptions.
-- Existing-account sign-in through Supabase Auth.
-- Signed-in account screen and sign-out.
-- Privacy preparation notice.
+- Learning Hub with six IGCSE-style practice questions, explanations, progress tracking and a score.
+- Weekly seven-day study planner with an interactive checklist and progress indicator.
+- Common Questions covering online lessons, programme stages and family-service safeguards.
+- Existing-family-account sign-in through Supabase Auth, email validation, account screen and remote sign-out.
+- Privacy preparation notice and launch safeguards.
 
 New family registration, learner profiles, parent enquiries, tutor operations and administrator operations are not activated. The app must not collect children's information until IGCS approves its privacy and safeguarding arrangements.
 
