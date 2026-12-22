@@ -226,16 +226,36 @@ private fun IgcsApp() {
                         )
                         Text("For your security, this app keeps the sign-in session in memory only. You will need to sign in again after restarting the app.", color = Color.Gray, fontSize = 12.sp)
                         OutlinedButton(
+                            enabled = !busy,
                             onClick = {
-                                session = null
-                                email = ""
-                                password = ""
-                                screen = Screen.HOME
-                                message = "You have signed out."
-                                messageIsError = false
+                                val activeSession = session
+                                busy = true
+                                message = ""
+                                scope.launch {
+                                    val revoked = activeSession?.let {
+                                        SupabaseAuthRepository.signOut(it.accessToken)
+                                    } ?: true
+                                    session = null
+                                    email = ""
+                                    password = ""
+                                    screen = Screen.HOME
+                                    message = if (revoked) {
+                                        "You have signed out securely."
+                                    } else {
+                                        "You have been signed out on this device. The server could not confirm session revocation; sign out again when online."
+                                    }
+                                    messageIsError = !revoked
+                                    busy = false
+                                }
                             },
                             modifier = Modifier.fillMaxWidth()
-                        ) { Text("Sign out") }
+                        ) {
+                            if (busy) {
+                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                            } else {
+                                Text("Sign out")
+                            }
+                        }
                     }
                 }
                 Spacer(Modifier.height(18.dp))
