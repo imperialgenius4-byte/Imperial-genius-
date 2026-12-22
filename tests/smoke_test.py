@@ -52,6 +52,11 @@ if "service_role" in source or "SUPABASE_SECRET_KEY" in source:
 if 'rel="manifest"' not in source or "navigator.serviceWorker.register('./sw.js')" not in source:
     fail("PWA manifest or service worker is not connected")
 
+if '<button class="menu" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false">' not in source:
+    fail("Mobile navigation must expose its accessible expanded state")
+if "function setMenuOpen(open)" not in source or "event.key==='Escape'" not in source:
+    fail("Mobile navigation must support keyboard dismissal and state updates")
+
 if 'href="privacy.html"' not in source:
     fail("Privacy information link missing from website")
 if "working privacy notice" not in (ROOT / "privacy.html").read_text(encoding="utf-8"):
