@@ -164,6 +164,11 @@ for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "pa
         fail("Android sign-in keyboard or password cleanup is missing: " + marker)
 print("PASS: Android sign-out revokes the remote Supabase session")
 print("PASS: Android sign-in keyboard actions and password cleanup")
+if "IconButton(" not in android_main or 'contentDescription = "Back to home"' not in android_main:
+    fail("Android back navigation must use an accessible IconButton with a descriptive label")
+if "BackHandler(enabled = screen != Screen.HOME)" not in android_main:
+    fail("Android system back action must be handled outside the home screen")
+print("PASS: Android navigation exposes a labelled back button and system-back handling")
 for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of", "Screen.STUDY_PLANNER", "StudyPlannerScreen", "Reset weekly checklist", "does not save or send learner information", "Screen.FAQ", "FaqScreen", "Is IGCS a physical school?", "New family registration, learner profiles and enquiries are currently closed"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
