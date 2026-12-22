@@ -12,11 +12,12 @@ The native Android app is not just a wrapper around the website.
 ## Current features
 
 - Online tutoring overview and learning programme descriptions.
-- Native Android home, programme, existing-account sign-in, account and privacy screens.
+- Native Android home, programme, IGCSE guide, existing-account sign-in, account and privacy screens.
 - Supabase Auth password sign-in in the native app.
 - Website administrator dashboard with enquiry list, status counts, refresh and status updates.
 - Parent/guardian enquiry form, deliberately disabled pending owner privacy and safeguarding approval.
 - Draft privacy information page.
+- Native IGCSE study planner with editable subject/topic tasks, a seven-day rotation, completion progress and private on-device persistence.
 - PWA manifest, SVG icon and offline shell caching.
 - GitHub Actions quality, website deployment and Android build workflows.
 
@@ -28,7 +29,7 @@ The `parent_enquiries` table has row-level security. Public and ordinary authent
 
 ## Administrator activation still required
 
-The dashboard is implemented, but no administrator account is currently provisioned in Supabase Auth. The IGCS owner must create an account using an IGCS-controlled email and assign `{"role":"admin"}` in **App Metadata**, never User Metadata. Do not share passwords or secret keys in this repository or chat.
+The study planner currently stores student topics and completion on the Android device; parent progress sharing is not yet enabled. The dashboard is implemented, but no administrator account is currently provisioned in Supabase Auth. The IGCS owner must create an account using an IGCS-controlled email and assign `{"role":"admin"}` in **App Metadata**, never User Metadata. Do not share passwords or secret keys in this repository or chat.
 
 ## Android build and release
 
