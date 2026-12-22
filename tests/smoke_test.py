@@ -120,3 +120,31 @@ if "self.skipWaiting()" not in service_worker or "self.clients.claim()" not in s
     fail("Service worker must activate updated app versions promptly")
 if 'request.mode === "navigate"' not in service_worker or 'caches.match("./index.html")' not in service_worker:
     fail("Offline page fallback or network-first navigation is missing")
+
+ANDROID_MAIN = ROOT / "android/app/src/main/java/com/igcs/mobile/MainActivity.kt"
+ANDROID_AUTH = ROOT / "android/app/src/main/java/com/igcs/mobile/SupabaseAuthRepository.kt"
+ANDROID_MANIFEST = ROOT / "android/app/src/main/AndroidManifest.xml"
+ANDROID_BUILD = ROOT / "android/app/build.gradle"
+if not ANDROID_MAIN.is_file() or not ANDROID_AUTH.is_file():
+    fail("Native Android application or authentication repository is missing")
+android_main = ANDROID_MAIN.read_text(encoding="utf-8")
+android_auth = ANDROID_AUTH.read_text(encoding="utf-8")
+android_manifest = ANDROID_MANIFEST.read_text(encoding="utf-8")
+android_build = ANDROID_BUILD.read_text(encoding="utf-8")
+for marker in ("Screen.PROGRAMMES", "Screen.SIGN_IN", "Screen.ACCOUNT", "registration is temporarily closed", "sign out"):
+    if marker.lower() not in android_main.lower():
+        fail("Android application flow is missing: " + marker)
+for marker in ("AuthOutcome.SignedIn", "AuthOutcome.Failed", "withContext(Dispatchers.IO)", "callTimeout", "auth/v1/token?grant_type=password"):
+    if marker not in android_auth:
+        fail("Android authentication handling is missing: " + marker)
+if "SUPABASE_SERVICE_ROLE" in android_main + android_auth or "service_role" in android_main + android_auth:
+    fail("Privileged Supabase credentials must never be shipped in the Android app")
+if "igcs_children" in android_main + android_auth or "parent_enquiries" in android_main + android_auth:
+    fail("Android must not collect learner or enquiry information before privacy approval")
+if "android.permission.INTERNET" not in android_manifest or 'android:allowBackup="false"' not in android_manifest:
+    fail("Android network permission or backup restriction is missing")
+if "buildConfigField 'String', 'SUPABASE_KEY'" not in android_build:
+    fail("Android Supabase public publishable key configuration is missing")
+print("PASS: Android Compose application screens and guarded family-registration state")
+print("PASS: Android Supabase sign-in uses bounded network calls and explicit error states")
+print("PASS: Android app contains no child/enquiry data collection or privileged Supabase key")
