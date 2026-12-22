@@ -1,5 +1,5 @@
-const CACHE = "igcs-shell-v1";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "igcs-shell-v2";
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./privacy.html"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))));
 self.addEventListener("fetch", event => {
