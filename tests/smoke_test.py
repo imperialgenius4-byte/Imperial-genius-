@@ -153,13 +153,17 @@ if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
     fail("Android account sign-out must revoke the remote Supabase session")
 if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
     fail("Android session revocation endpoint or bearer authorization is missing")
-if "versionCode 3" not in android_build or "versionName '1.0.2'" not in android_build:
+if "versionCode 4" not in android_build or "versionName '1.0.3'" not in android_build:
     fail("Android version metadata was not incremented")
 for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "passwordVisible = false"):
     if marker not in android_main:
         fail("Android sign-in keyboard or password cleanup is missing: " + marker)
 print("PASS: Android sign-out revokes the remote Supabase session")
 print("PASS: Android sign-in keyboard actions and password cleanup")
+for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart"):
+    if marker.lower() not in android_main.lower():
+        fail("Android learning hub is missing: " + marker)
+print("PASS: Android learning hub includes interactive practice questions and study guidance")
 
 release_workflow = (ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
 for secret in ("ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "ANDROID_KEY_ALIAS", "ANDROID_KEY_PASSWORD"):
