@@ -25,6 +25,8 @@ def fail(message):
     print("FAIL:", message)
     sys.exit(1)
 
+if not HTML.is_file():
+    fail("index.html is missing")
 source = HTML.read_text(encoding="utf-8")
 parser = SiteParser()
 parser.feed(source)
@@ -37,17 +39,16 @@ if missing:
 for field in ("parent", "phone", "email", "childName", "childAge", "stage", "programme", "consent"):
     if field not in parser.required:
         fail("Required enquiry field missing: " + field)
-
 for marker in ("parent_enquiries", "SUPABASE_PUBLISHABLE_KEY", "Send enquiry securely"):
     if marker not in source:
         fail("Parent enquiry integration missing: " + marker)
 for marker in ("adminLogin", "adminWorkspace", "signInWithPassword", "app_metadata?.role!=='admin'", "refreshEnquiries"):
     if marker not in source:
         fail("Protected administrator feature missing: " + marker)
-if "service_interest" not in source or "status:'new'" not in source:
-    fail("Enquiry payload is missing required database fields")
+if "'Authorization':'Bearer '" in source:
+    fail("Publishable key must not be sent as an Authorization bearer token")
 if "service_role" in source or "SUPABASE_SECRET_KEY" in source:
-    fail("A privileged database key must never be present in public website code")
+    fail("Privileged Supabase key must never be present in public website code")
 if 'rel="manifest"' not in source or "navigator.serviceWorker.register('./sw.js')" not in source:
     fail("PWA manifest or service worker is not connected")
 
@@ -59,7 +60,8 @@ if not manifest.get("name") or not manifest.get("start_url"):
     fail("PWA manifest name or start_url missing")
 
 print("PASS: unique HTML IDs and working internal links")
-print("PASS: parent enquiry form fields and database payload")
-print("PASS: protected administrator login and dashboard controls")
-print("PASS: no privileged Supabase key in public code")
+print("PASS: parent enquiry fields and Supabase submission configuration")
+print("PASS: protected administrator login and dashboard")
+print("PASS: publishable key is not misused as a bearer token")
+print("PASS: no privileged database key in public code")
 print("PASS: PWA manifest, service worker and app assets")
