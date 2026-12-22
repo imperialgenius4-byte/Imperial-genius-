@@ -28,7 +28,7 @@ After the IGCS owner approves the privacy notice and safeguarding process, and t
 ## Security boundaries
 
 - The public site contains only the Supabase publishable key. Never add a service-role or secret key to HTML, JavaScript, GitHub Pages or a public repository.
-- Database row-level security is the enforcement boundary: anonymous visitors may submit new enquiries; only authenticated users with server-controlled `app_metadata.role = admin` may read/update them.
+- Database row-level security is the enforcement boundary. Current state: anonymous and ordinary authenticated users cannot insert enquiries; only authenticated users with server-controlled `app_metadata.role = admin` may read/update existing records. Do not restore public INSERT permission until formal owner approval and a reviewed activation migration.
 - Never grant administrator status to a parent, tutor or ordinary user merely to help them log in.
 - The hidden form honeypot is only a basic bot deterrent. It is not rate limiting, identity verification or a substitute for server-side abuse controls.
 - The administrator dashboard currently displays the latest 200 enquiries. Older records remain in the database but are not displayed in this initial dashboard view.
