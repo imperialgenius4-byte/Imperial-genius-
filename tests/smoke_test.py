@@ -145,6 +145,10 @@ if "android.permission.INTERNET" not in android_manifest or 'android:allowBackup
     fail("Android network permission or backup restriction is missing")
 if "buildConfigField 'String', 'SUPABASE_KEY'" not in android_build:
     fail("Android Supabase public publishable key configuration is missing")
+for marker in ("Building strong foundations", "Strengthening core skills", "Preparing with confidence", "Progress through feedback"):
+    if marker not in android_main:
+        fail("Android programme guidance is missing: " + marker)
+print("PASS: Android programme screen explains age-stage learning goals and feedback")
 print("PASS: Android Compose application screens and guarded family-registration state")
 print("PASS: Android Supabase sign-in uses bounded network calls and explicit error states")
 print("PASS: Android app contains no child/enquiry data collection or privileged Supabase key")
