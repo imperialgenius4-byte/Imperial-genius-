@@ -1,6 +1,8 @@
 package com.igcs.mobile
 
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -46,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -65,7 +68,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { HOME, PROGRAMMES, SIGN_IN, ACCOUNT }
+private enum class Screen { HOME, PROGRAMMES, SIGN_IN, ACCOUNT, PRIVACY }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,6 +82,7 @@ private fun IgcsApp() {
     var messageIsError by remember { mutableStateOf(false) }
     var session by remember { mutableStateOf<AuthSession?>(null) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Navy, secondary = Gold, background = Paper)) {
         Scaffold(
@@ -130,6 +134,7 @@ private fun IgcsApp() {
                         }
                         SectionCard("Learning programmes", "Explore online tutoring pathways and learning support.", Icons.Default.MenuBook) { screen = Screen.PROGRAMMES }
                         SectionCard("Existing family account", "Sign in to an account already registered with IGCS.", Icons.Default.Person) { screen = Screen.SIGN_IN }
+                        SectionCard("Privacy information", "Read the current privacy preparation notice and its approval status.", Icons.Default.MenuBook) { screen = Screen.PRIVACY }
                         NoticeCard(
                             title = "Family registration is temporarily closed",
                             body = "IGCS is completing its privacy notice, contact-information and child-safeguarding review. New family registration, learner profiles and enquiries remain unavailable until that review is complete."
@@ -214,6 +219,24 @@ private fun IgcsApp() {
                             body = "The IGCS privacy information is still marked for owner review. This app does not collect new parent or child information until the policy and safeguarding requirements are approved."
                         )
                         Text("For account access problems, please use the official IGCS contact channel once it is published.", color = Color.Gray, fontSize = 12.sp)
+                    }
+
+                    Screen.PRIVACY -> {
+                        Text("Privacy information", color = Navy, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+                        NoticeCard(
+                            title = "Working draft — not yet approved",
+                            body = "The IGCS privacy notice is still awaiting owner review. IGCS must confirm its official operating details, lawful basis, contact channel, data-retention and deletion process, and parent or guardian authorisation wording before collecting new family information."
+                        )
+                        InfoCard("Information and purpose", "The planned enquiry process may use parent or guardian contact details and limited learner information to respond to tutoring enquiries. The public enquiry form is currently disabled.", "COLLECTION STATUS")
+                        InfoCard("Storage and access", "Enquiry records are intended to be stored in the IGCS Supabase database with access limited to authorised administrators. Public and ordinary authenticated users currently cannot create enquiry records.", "DATA SECURITY")
+                        InfoCard("Your choices", "A final retention period and process for access, correction and deletion requests must be approved and published before the enquiry service opens.", "PARENT / GUARDIAN RIGHTS")
+                        Button(
+                            onClick = {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://imperialgenius4-byte.github.io/Imperial-genius-/privacy.html")))
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Open full privacy preparation notice") }
+                        Text("This information is not legal advice and is not a final privacy policy. Please do not send personal or learner information through this app while registration and enquiries are closed.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
                     }
 
                     Screen.ACCOUNT -> {
