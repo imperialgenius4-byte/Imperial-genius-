@@ -27,3 +27,10 @@ with tempfile.TemporaryDirectory() as temp:
             raise SystemExit("FAIL: JavaScript syntax error in inline script " + str(index))
         checked += 1
 print("PASS: JavaScript syntax checks (" + str(checked) + " scripts)")
+service_worker = Path(__file__).resolve().parents[1] / "sw.js"
+result = subprocess.run([node, "--check", str(service_worker)], capture_output=True, text=True)
+if result.returncode:
+    print(result.stdout)
+    print(result.stderr)
+    raise SystemExit("FAIL: JavaScript syntax error in service worker")
+print("PASS: service worker JavaScript syntax")
