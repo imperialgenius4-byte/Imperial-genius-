@@ -92,6 +92,12 @@ for asset in ("index.html", "manifest.webmanifest", "icon.svg", "sw.js", "privac
         fail("Required asset missing: " + asset)
 if not manifest.get("name") or not manifest.get("start_url"):
     fail("PWA manifest name or start_url missing")
+deploy_workflow = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+activation_guide = (ROOT / "FINAL_ACTIVATION_GUIDE.md").read_text(encoding="utf-8")
+if "workflow_dispatch" not in deploy_workflow or "Run workflow" not in activation_guide:
+    fail("Manual GitHub Pages deployment workflow or owner instructions are missing")
+if not (ROOT / "OPERATIONS_RUNBOOK.md").is_file() or not (ROOT / "ANDROID_APP_INSTALLATION.md").is_file():
+    fail("IGCS operations runbook or Android installation guide is missing")
 
 print("PASS: unique HTML IDs and working internal links")
 print("PASS: parent enquiry fields and Supabase submission configuration")
