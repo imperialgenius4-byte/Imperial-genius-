@@ -160,7 +160,7 @@ for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "pa
         fail("Android sign-in keyboard or password cleanup is missing: " + marker)
 print("PASS: Android sign-out revokes the remote Supabase session")
 print("PASS: Android sign-in keyboard actions and password cleanup")
-for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart"):
+for marker in ("Screen.LEARNING_HUB", "Quick knowledge check", "PracticeQuestion", "Study smart", "LinearProgressIndicator", "What is 8 × 7?", "What is the plural of"):
     if marker.lower() not in android_main.lower():
         fail("Android learning hub is missing: " + marker)
 print("PASS: Android learning hub includes interactive practice questions and study guidance")
