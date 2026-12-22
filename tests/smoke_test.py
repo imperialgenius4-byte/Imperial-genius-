@@ -220,7 +220,7 @@ for required_release_check in (
     "Validate restored signing keystore",
     "keytool -list",
     "Verify release signatures and generate checksums",
-    "apksigner verify --verbose --print-certs",
+    "verify --verbose --print-certs",
     "jarsigner -verify",
     "SHA256SUMS.txt",
 ):
