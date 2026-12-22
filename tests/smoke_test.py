@@ -63,6 +63,10 @@ if "working privacy notice" not in (ROOT / "privacy.html").read_text(encoding="u
     fail("Privacy page must clearly identify its draft/review status")
 if "parent or legal guardian making this enquiry" not in source:
     fail("Guardian confirmation wording missing from enquiry form")
+if 'id="website" name="website"' not in source or "form.elements.website?.value" not in source:
+    fail("Basic enquiry honeypot spam check is missing")
+if "Showing the latest 200 records" not in source:
+    fail("Admin dashboard must disclose its 200-record display limit")
 if 'href="privacy.html" target="_blank" rel="noopener"' not in source:
     fail("Inline privacy information link missing beside enquiry form")
 
