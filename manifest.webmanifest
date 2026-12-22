@@ -1,7 +1,7 @@
 {
-  "name": "IGCS Online Tutoring — IGCS Online Tutoring",
+  "name": "IGCS Online Tutoring",
   "short_name": "IGCS",
-  "description": "Where Every Child Becomes a Genius.",
+  "description": "Online tutoring for children. Where Every Child Becomes a Genius.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
