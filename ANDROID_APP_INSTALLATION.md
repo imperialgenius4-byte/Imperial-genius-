@@ -22,7 +22,7 @@ Only install the APK downloaded from the official IGCS repository. Android may d
 - About IGCS, its official motto, and online tutoring model.
 - Early years, primary, and secondary/exam-preparation programme descriptions.
 - Learning Hub with six IGCSE-style practice questions, explanations, progress tracking and a score.
-- Weekly seven-day study planner with an interactive checklist and progress indicator.
+- Weekly seven-day study planner with an interactive checklist, progress indicator and private on-device saving that survives app restarts.
 - Common Questions covering online lessons, programme stages and family-service safeguards.
 - Existing-family-account sign-in through Supabase Auth, email validation, account screen and remote sign-out.
 - Privacy preparation notice and launch safeguards.
