@@ -157,7 +157,7 @@ if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
     fail("Android account sign-out must revoke the remote Supabase session")
 if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
     fail("Android session revocation endpoint or bearer authorization is missing")
-if "versionCode 8" not in android_build or "versionName '1.0.7'" not in android_build:
+if "versionCode 9" not in android_build or "versionName '1.0.8'" not in android_build:
     fail("Android version metadata was not incremented")
 for marker in ("ImeAction.Next", "ImeAction.Done", "KeyboardActions(onDone", "passwordVisible = false", "Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()", "Enter a valid email address.") :
     if marker not in android_main:
@@ -188,6 +188,17 @@ print("PASS: Android Learning Hub includes clear IGCSE-style Maths, English, Bio
 if "IGCSE exam technique" not in android_main or "command words" not in android_main:
     fail("Android Learning Hub must include simple IGCSE exam technique guidance")
 print("PASS: Android Learning Hub includes IGCSE exam technique guidance")
+if "Choose a subject" not in android_main or "visibleQuestions" not in android_main:
+    fail("Android Learning Hub must let learners filter practice by subject")
+for subject in ("CHEMISTRY", "BIOLOGY", "MATHEMATICS", "ENGLISH", "PHYSICS"):
+    if subject not in android_main:
+        fail("Android Learning Hub is missing a practice subject: " + subject)
+print("PASS: Android Learning Hub includes subject filters across five practice subjects")
+if "removeTask: (Int) -> Unit" not in android_main or "Remove topic" not in android_main:
+    fail("Android study planner must let learners remove a saved topic")
+if 'split("\\n")' not in android_main or 'joinToString("\\n")' not in android_main:
+    fail("Android study planner must safely restore and save newline-separated topics")
+print("PASS: Android study planner can remove topics and preserve its saved checklist")
 if "getSharedPreferences(\"igcs_study_planner\", Context.MODE_PRIVATE)" not in android_main or "plannerPreferences.getBoolean(\"task_$index\", false)" not in android_main or "study_topics" not in android_main:
     fail("Android weekly planner must restore saved study topics and progress from private on-device storage")
 if "plannerPreferences.edit().putBoolean(\"task_$index\", checked).apply()" not in android_main or "plannerPreferences.edit().putBoolean(\"task_$index\", false).apply()" not in android_main:
