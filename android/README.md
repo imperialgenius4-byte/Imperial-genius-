@@ -24,9 +24,12 @@ The GitHub Actions workflow builds the debug APK and publishes it as the `IGCS-A
 ## Available application screens
 
 - IGCS home and service introduction
+- About IGCS, its online tutoring model and official motto
 - Early years, primary and secondary/exam-preparation programme descriptions
+- Learning hub with study guidance and a three-question interactive practice quiz
 - Sign-in for an existing IGCS family account
-- Signed-in account screen and sign-out
+- Signed-in account screen and remote sign-out
+- Privacy preparation notice and launch safeguards
 
 Authentication is isolated in `SupabaseAuthRepository.kt`, uses bounded network timeouts, performs network work off the main thread, and returns explicit success/failure outcomes. The current access token remains in memory; users sign in again after restarting the app.
 
