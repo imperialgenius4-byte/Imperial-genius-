@@ -148,3 +148,11 @@ if "buildConfigField 'String', 'SUPABASE_KEY'" not in android_build:
 print("PASS: Android Compose application screens and guarded family-registration state")
 print("PASS: Android Supabase sign-in uses bounded network calls and explicit error states")
 print("PASS: Android app contains no child/enquiry data collection or privileged Supabase key")
+
+if "SupabaseAuthRepository.signOut(it.accessToken)" not in android_main:
+    fail("Android account sign-out must revoke the remote Supabase session")
+if '"/auth/v1/logout"' not in android_auth or 'Authorization", "Bearer " + accessToken' not in android_auth:
+    fail("Android session revocation endpoint or bearer authorization is missing")
+if "versionCode 2" not in android_build or "versionName '1.0.1'" not in android_build:
+    fail("Android version metadata was not incremented")
+print("PASS: Android sign-out revokes the remote Supabase session")
