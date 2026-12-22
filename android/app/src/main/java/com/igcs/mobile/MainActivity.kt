@@ -1,6 +1,7 @@
 package com.igcs.mobile
 
 import android.os.Bundle
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Patterns
@@ -97,9 +98,14 @@ private fun IgcsApp() {
     var message by remember { mutableStateOf("") }
     var messageIsError by remember { mutableStateOf(false) }
     var session by remember { mutableStateOf<AuthSession?>(null) }
-    val plannerCompleted = remember { mutableStateListOf<Boolean>().apply { repeat(7) { add(false) } } }
-    val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val plannerPreferences = remember { context.getSharedPreferences("igcs_study_planner", Context.MODE_PRIVATE) }
+    val plannerCompleted = remember {
+        mutableStateListOf<Boolean>().apply {
+            repeat(7) { index -> add(plannerPreferences.getBoolean("day_$index", false)) }
+        }
+    }
+    val scope = rememberCoroutineScope()
     val keyboardController = LocalSoftwareKeyboardController.current
 
     BackHandler(enabled = screen != Screen.HOME) {
@@ -219,7 +225,9 @@ private fun IgcsApp() {
                     }
 
                     Screen.STUDY_PLANNER -> {
-                        StudyPlannerScreen(plannerCompleted)
+                        StudyPlannerScreen(plannerCompleted) { index, checked ->
+                            plannerPreferences.edit().putBoolean("day_$index", checked).apply()
+                        }
                     }
 
                     Screen.FAQ -> {
@@ -576,7 +584,7 @@ private fun LearningHubScreen() {
 }
 
 @Composable
-private fun StudyPlannerScreen(completed: MutableList<Boolean>) {
+private fun StudyPlannerScreen(completed: MutableList<Boolean>, saveCompletion: (Int, Boolean) -> Unit) {
     val tasks = listOf(
         "Monday — Review one topic and write five key points",
         "Tuesday — Complete a short Mathematics practice session",
@@ -610,7 +618,10 @@ private fun StudyPlannerScreen(completed: MutableList<Boolean>) {
                     modifier = Modifier.fillMaxWidth().toggleable(
                         value = completed[index],
                         role = Role.Checkbox,
-                        onValueChange = { completed[index] = it }
+                        onValueChange = {
+                            completed[index] = it
+                            saveCompletion(index, it)
+                        }
                     ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -628,13 +639,18 @@ private fun StudyPlannerScreen(completed: MutableList<Boolean>) {
                 }
             }
             OutlinedButton(
-                onClick = { for (index in completed.indices) completed[index] = false },
+                onClick = {
+                    for (index in completed.indices) {
+                        completed[index] = false
+                        saveCompletion(index, false)
+                    }
+                },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Reset weekly checklist") }
         }
     }
     InfoCard("Keep it realistic", "Short, focused sessions are often more useful than trying to study everything at once. Take breaks, ask questions and celebrate steady effort.", "A HEALTHY ROUTINE")
-    Text("Your checklist remains available while you move between app screens during this session. It resets when the app is closed and does not save or send learner information.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+    Text("Your checklist is saved only on this device, so it remains after you close the app. It is not linked to an account or sent to IGCS. Use Reset weekly checklist to clear it.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
 
 @Composable
