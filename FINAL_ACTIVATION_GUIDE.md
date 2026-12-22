@@ -12,7 +12,7 @@ https://github.com/imperialgenius4-byte/Imperial-genius-/settings/pages
 2. Set **Source** to **GitHub Actions**.
 3. Save if GitHub presents a Save button.
 
-The repository already contains a GitHub Actions deployment workflow. Once Pages is enabled, the next push to `main` will trigger deployment. The live URL will appear in this settings page and in the deployment workflow.
+The repository already contains a manually triggered GitHub Actions deployment workflow. After Pages is enabled, open the repository's **Actions** tab, select **Deploy IGCS app to GitHub Pages**, choose **Run workflow** on the `main` branch, and start the run. Confirm the workflow completes successfully. The live URL will appear in this settings page and in the deployment workflow.
 
 ## 2. Create the first IGCS administrator account
 
