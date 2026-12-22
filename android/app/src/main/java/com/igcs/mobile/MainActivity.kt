@@ -97,6 +97,7 @@ private fun IgcsApp() {
     var message by remember { mutableStateOf("") }
     var messageIsError by remember { mutableStateOf(false) }
     var session by remember { mutableStateOf<AuthSession?>(null) }
+    val plannerCompleted = remember { mutableStateListOf<Boolean>().apply { repeat(7) { add(false) } } }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -218,7 +219,7 @@ private fun IgcsApp() {
                     }
 
                     Screen.STUDY_PLANNER -> {
-                        StudyPlannerScreen()
+                        StudyPlannerScreen(plannerCompleted)
                     }
 
                     Screen.FAQ -> {
@@ -575,7 +576,7 @@ private fun LearningHubScreen() {
 }
 
 @Composable
-private fun StudyPlannerScreen() {
+private fun StudyPlannerScreen(completed: MutableList<Boolean>) {
     val tasks = listOf(
         "Monday — Review one topic and write five key points",
         "Tuesday — Complete a short Mathematics practice session",
@@ -585,7 +586,6 @@ private fun StudyPlannerScreen() {
         "Saturday — Correct mistakes and revisit challenging work",
         "Sunday — Rest, read for enjoyment or prepare for the week"
     )
-    val completed = remember { mutableStateListOf<Boolean>().apply { repeat(tasks.size) { add(false) } } }
     val doneCount = completed.count { it }
     val progress = doneCount.toFloat() / tasks.size.toFloat()
 
@@ -634,7 +634,7 @@ private fun StudyPlannerScreen() {
         }
     }
     InfoCard("Keep it realistic", "Short, focused sessions are often more useful than trying to study everything at once. Take breaks, ask questions and celebrate steady effort.", "A HEALTHY ROUTINE")
-    Text("This checklist stays on this screen during the current app session. It does not save or send learner information.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
+    Text("Your checklist remains available while you move between app screens during this session. It resets when the app is closed and does not save or send learner information.", color = Color.Gray, fontSize = 12.sp, lineHeight = 18.sp)
 }
 
 @Composable
