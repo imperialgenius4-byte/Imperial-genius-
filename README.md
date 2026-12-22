@@ -1,11 +1,11 @@
-# IGCS website
+# IGCS online tutoring app
 
 **Imperial Genius Child School — Where Every Child Becomes a Genius.**
 
-A responsive, installable school website for IGCS with:
-- School overview, programmes and tutor information.
+A responsive, installable online tutoring website/app for IGCS with:
+- Online tutoring overview, learning programmes and tutor information.
 - Parent/guardian enquiry form connected to the Supabase `parent_enquiries` table.
-- Supabase Auth sign-in interface for school administrators.
+- Supabase Auth sign-in interface for IGCS administrators.
 - Administrator enquiry list, status counts, refresh and status updates.
 - Draft privacy information page linked from the website (school review required before launch).
 - Progressive Web App manifest, SVG icon and offline shell caching.
